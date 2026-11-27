@@ -1,0 +1,150 @@
+name: JPatch
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      version:
+        description: JPatch release version (required when publishing)
+        type: string
+        default: ''
+      publish:
+        description: Publish the validated main build
+        type: boolean
+        default: false
+  schedule:
+    - cron: '17 5 * * *'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: jpatch-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.repository != 'MorpheApp/morphe-patches' && (github.event_name == 'pull_request' || github.ref == 'refs/heads/main')
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: read
+      packages: read
+    outputs:
+      ready: ${{ steps.candidate.outputs.ready }}
+      upstream: ${{ steps.candidate.outputs.upstream }}
+      tree: ${{ steps.candidate.outputs.tree }}
+      version: ${{ steps.candidate.outputs.version }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Prepare the validation candidate
+        id: candidate
+        env:
+          RELEASE_VERSION: ${{ inputs.version }}
+          PUBLISH: ${{ inputs.publish }}
+        run: |
+          set -euo pipefail
+          if [[ "$GITHUB_EVENT_NAME" == schedule ]]; then
+            git fetch --no-tags https://github.com/MorpheApp/morphe-patches.git refs/heads/main
+            upstream="$(git rev-parse 'FETCH_HEAD^{commit}')"
+            if [[ "$upstream" == "$(cat .github/jpatch/upstream-revision)" ]]; then
+              echo "ready=false" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            bash .github/jpatch/import-upstream.sh "$upstream"
+            echo "upstream=$upstream" >> "$GITHUB_OUTPUT"
+          fi
+          if [[ "$PUBLISH" == true ]]; then
+            [[ "$RELEASE_VERSION" =~ ^[0-9]+[.][0-9]+[.][0-9]+$ ]]
+            python3 .github/jpatch/check_branding.py --history
+          fi
+          {
+            echo "ready=true"
+            echo "tree=$(git rev-parse 'HEAD^{tree}')"
+            echo "version=${RELEASE_VERSION:-3.0.0}"
+          } >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-java@v6
+        if: steps.candidate.outputs.ready == 'true'
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Test patches and build the bundle
+        if: steps.candidate.outputs.ready == 'true'
+        env:
+          GITHUB_TOKEN: ${{ github.event_name != 'pull_request' && secrets.UPSTREAM_PACKAGES_TOKEN || github.token }}
+          PACKAGE_USER: ${{ github.event_name != 'pull_request' && vars.UPSTREAM_PACKAGES_USER || github.actor }}
+          VERSION: ${{ steps.candidate.outputs.version }}
+        run: |
+          set -euo pipefail
+          python3 .github/jpatch/check_branding.py
+          ./gradlew :patches:generatePatchesList "-Pversion=$VERSION" "-Pgpr.user=$PACKAGE_USER" --no-daemon
+          ./gradlew :patches:buildAndroid "-Pversion=$VERSION" "-PpatchesSource=https://github.com/$GITHUB_REPOSITORY" "-Pgpr.user=$PACKAGE_USER" --no-daemon
+          mkdir -p release
+          cp patches-list.json LICENSE NOTICE release/
+          cp "patches/build/libs/patches-$VERSION.mpp" "release/jpatch-$VERSION.mpp"
+          python3 .github/jpatch/release_metadata.py "release/jpatch-$VERSION.mpp" "$VERSION" "$GITHUB_REPOSITORY" "v$VERSION"
+      - uses: actions/upload-artifact@v7
+        if: steps.candidate.outputs.ready == 'true' && github.event_name == 'workflow_dispatch' && inputs.publish && vars.JPATCH_PUBLISH == 'true' && vars.JPATCH_PUBLICATION_APPROVED == 'true'
+        with:
+          name: jpatch-release
+          path: |
+            release/*.mpp
+            release/patches-bundle.json
+            release/patches-list.json
+            release/LICENSE
+            release/NOTICE
+          if-no-files-found: error
+
+  sync-main:
+    needs: build
+    if: github.event_name == 'schedule' && needs.build.outputs.upstream != '' && vars.JPATCH_SYNC == 'true' && vars.JPATCH_PUBLICATION_APPROVED == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: Apply the verified upstream import to main
+        env:
+          UPSTREAM_COMMIT: ${{ needs.build.outputs.upstream }}
+          TESTED_TREE: ${{ needs.build.outputs.tree }}
+        run: |
+          set -euo pipefail
+          [[ "$UPSTREAM_COMMIT" =~ ^[0-9a-f]{40}$ && "$TESTED_TREE" =~ ^[0-9a-f]{40}$ ]]
+          test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$GITHUB_SHA"
+          git fetch --no-tags https://github.com/MorpheApp/morphe-patches.git refs/heads/main
+          git merge-base --is-ancestor "$UPSTREAM_COMMIT" FETCH_HEAD
+          python3 .github/jpatch/check_branding.py --history
+          bash .github/jpatch/import-upstream.sh "$UPSTREAM_COMMIT"
+          test "$(git rev-parse 'HEAD^{tree}')" = "$TESTED_TREE"
+          git push origin HEAD:refs/heads/main
+
+  publish:
+    needs: build
+    if: github.event_name == 'workflow_dispatch' && inputs.publish && needs.build.outputs.ready == 'true' && vars.JPATCH_PUBLISH == 'true' && vars.JPATCH_PUBLICATION_APPROVED == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: jpatch-release
+          path: release
+      - name: Publish the validated main commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ needs.build.outputs.version }}
+        run: |
+          set -euo pipefail
+          [[ "$VERSION" =~ ^[0-9]+[.][0-9]+[.][0-9]+$ ]]
+          test "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)" = "$GITHUB_SHA"
+          tag="v$VERSION"
+          gh release create "$tag" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --draft --title "JPatch $VERSION (unofficial)" --notes "Source commit: $GITHUB_SHA"
+          gh release upload "$tag" --repo "$GITHUB_REPOSITORY" "release/jpatch-$VERSION.mpp" release/patches-bundle.json release/patches-list.json release/LICENSE release/NOTICE
+          gh release edit "$tag" --repo "$GITHUB_REPOSITORY" --draft=false --latest
