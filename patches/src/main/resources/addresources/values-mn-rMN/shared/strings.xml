@@ -54,7 +54,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_name_default_item">Анхны</string>
   <string name="morphe_settings_name_entry_2">Нэмэлт</string>
   <string name="morphe_settings_name_entry_3">Засвар</string>
-  <string name="morphe_settings_name_entry_4">Хувирлын хугацаа</string>
+  <string name="morphe_settings_name_entry_4">JPatch</string>
   <string name="morphe_settings_name_custom_item">Өөрийн гэсэн</string>
   <string name="morphe_settings_name_custom_item_hint">Нэрээ оруулна уу</string>
   <string name="morphe_settings_name_empty_warning">Нэрийг хоосон орхиж болохгүй</string>

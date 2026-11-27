@@ -54,7 +54,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_name_default_item">Լռելյայն</string>
   <string name="morphe_settings_name_entry_2">Լրացուցիչ</string>
   <string name="morphe_settings_name_entry_3">Փոփոխություններ</string>
-  <string name="morphe_settings_name_entry_4">Մորֆինգի ժամանակ</string>
+  <string name="morphe_settings_name_entry_4">JPatch</string>
   <string name="morphe_settings_name_custom_item">Անհատական</string>
   <string name="morphe_settings_name_custom_item_hint">Մուտքագրեք անվանումը</string>
   <string name="morphe_settings_name_empty_warning">Անունը չի կարող լինել դատարկ</string>

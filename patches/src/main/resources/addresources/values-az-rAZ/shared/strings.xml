@@ -54,7 +54,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_name_default_item">İlkin</string>
   <string name="morphe_settings_name_entry_2">Əlavələr</string>
   <string name="morphe_settings_name_entry_3">İncə tənzimləmələr</string>
-  <string name="morphe_settings_name_entry_4">Morphing vaxtı</string>
+  <string name="morphe_settings_name_entry_4">JPatch</string>
   <string name="morphe_settings_name_custom_item">Fərdi</string>
   <string name="morphe_settings_name_custom_item_hint">Ad daxil edin</string>
   <string name="morphe_settings_name_empty_warning">Ad boş ola bilməz</string>

@@ -54,7 +54,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_name_default_item">Výchozí</string>
   <string name="morphe_settings_name_entry_2">Doplňky</string>
   <string name="morphe_settings_name_entry_3">Vylepšení</string>
-  <string name="morphe_settings_name_entry_4">Čas Morphování</string>
+  <string name="morphe_settings_name_entry_4">JPatch</string>
   <string name="morphe_settings_name_custom_item">Vlastní</string>
   <string name="morphe_settings_name_custom_item_hint">Zadej název</string>
   <string name="morphe_settings_name_empty_warning">Název nesmí být prázdný</string>
@@ -117,7 +117,7 @@ Chcete-li přeložit nové jazyky nebo zlepšit stávající překlady, navštiv
   <string name="morphe_debug_level_entry_debug">Ladění</string>
   <string name="morphe_debug_level_entry_verbose">Podrobný</string>
   <string name="morphe_debug_toast_on_error_title">Zobrazit oznámení v případě chyby JPatch</string>
-  <string name="morphe_debug_toast_on_error_user_dialog_message">"Vypnutí chybových toastů skryje všechna chybová oznámení Morphe.
+  <string name="morphe_debug_toast_on_error_user_dialog_message">"Vypnutí chybových toastů skryje všechna chybová oznámení JPatch.
 
 Nebudete informováni o žádné neočekávané události"</string>
   <string name="morphe_debug_export_logs_title">Exportovat ladicí protokoly</string>

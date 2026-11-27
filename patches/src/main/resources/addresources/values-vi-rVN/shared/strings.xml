@@ -54,7 +54,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_name_default_item">Mặc định</string>
   <string name="morphe_settings_name_entry_2">Phần bổ sung</string>
   <string name="morphe_settings_name_entry_3">Tinh chỉnh</string>
-  <string name="morphe_settings_name_entry_4">Thời gian biến hình</string>
+  <string name="morphe_settings_name_entry_4">JPatch</string>
   <string name="morphe_settings_name_custom_item">Tùy chỉnh</string>
   <string name="morphe_settings_name_custom_item_hint">Nhập tên</string>
   <string name="morphe_settings_name_empty_warning">Tên không được để trống</string>
@@ -117,7 +117,7 @@ Bạn có thể yêu cầu thêm ngôn ngữ hoặc cải thiện bản dịch h
   <string name="morphe_debug_level_entry_debug">Gỡ lỗi</string>
   <string name="morphe_debug_level_entry_verbose">Chi tiết</string>
   <string name="morphe_debug_toast_on_error_title">Hiện thông báo ngắn về lỗi JPatch</string>
-  <string name="morphe_debug_toast_on_error_user_dialog_message">"Tắt thông báo lỗi sẽ ẩn mọi thông báo lỗi từ Morphe.
+  <string name="morphe_debug_toast_on_error_user_dialog_message">"Tắt thông báo lỗi sẽ ẩn mọi thông báo lỗi từ JPatch.
 
 Bạn sẽ không được thông báo khi xảy ra lỗi bất ngờ"</string>
   <string name="morphe_debug_export_logs_title">Nhật ký gỡ lỗi</string>

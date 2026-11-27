@@ -54,7 +54,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_name_default_item">Προεπιλογή</string>
   <string name="morphe_settings_name_entry_2">Επιπλέον</string>
   <string name="morphe_settings_name_entry_3">Προσαρμογές</string>
-  <string name="morphe_settings_name_entry_4">Χρόνος μορφοποίησης</string>
+  <string name="morphe_settings_name_entry_4">JPatch</string>
   <string name="morphe_settings_name_custom_item">Προσαρμοσμένο</string>
   <string name="morphe_settings_name_custom_item_hint">Εισαγάγετε ένα όνομα</string>
   <string name="morphe_settings_name_empty_warning">Το όνομα δεν μπορεί να είναι κενό</string>
@@ -117,7 +117,7 @@ Second \"item\" text"</string>
   <string name="morphe_debug_level_entry_debug">Εντοπισμός σφαλμάτων</string>
   <string name="morphe_debug_level_entry_verbose">Λεπτομερής</string>
   <string name="morphe_debug_toast_on_error_title">Εμφάνιση μηνυμάτων σφαλμάτων του JPatch</string>
-  <string name="morphe_debug_toast_on_error_user_dialog_message">"Η απενεργοποίηση των μηνυμάτων σφαλμάτων κρύβει όλες τις ειδοποιήσεις σφαλμάτων που αφορούν το Morphe.
+  <string name="morphe_debug_toast_on_error_user_dialog_message">"Η απενεργοποίηση των μηνυμάτων σφαλμάτων κρύβει όλες τις ειδοποιήσεις σφαλμάτων που αφορούν το JPatch.
 
 Δε θα ειδοποιηθείτε για τυχόν απρόβλεπτα γεγονότα"</string>
   <string name="morphe_debug_export_logs_title">Εξαγωγή αρχείων καταγραφής εντοπισμού σφαλμάτων</string>

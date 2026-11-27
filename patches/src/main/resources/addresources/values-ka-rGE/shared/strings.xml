@@ -54,7 +54,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_name_default_item">ნაგულისხმები</string>
   <string name="morphe_settings_name_entry_2">დამატებითი</string>
   <string name="morphe_settings_name_entry_3">მორგვები</string>
-  <string name="morphe_settings_name_entry_4">მორფინგის დრო</string>
+  <string name="morphe_settings_name_entry_4">JPatch</string>
   <string name="morphe_settings_name_custom_item">საკუთარი</string>
   <string name="morphe_settings_name_custom_item_hint">შეიყვანეთ სახელი</string>
   <string name="morphe_settings_name_empty_warning">სახელი არ შეიძლება იყოს ცარიელი</string>

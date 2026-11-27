@@ -54,7 +54,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_name_default_item">Numatytasis</string>
   <string name="morphe_settings_name_entry_2">Papildymai</string>
   <string name="morphe_settings_name_entry_3">Patobulinimai</string>
-  <string name="morphe_settings_name_entry_4">Morfingo laikas</string>
+  <string name="morphe_settings_name_entry_4">JPatch</string>
   <string name="morphe_settings_name_custom_item">Savo</string>
   <string name="morphe_settings_name_custom_item_hint">Įveskite pavadinimą</string>
   <string name="morphe_settings_name_empty_warning">Pavadinimas negali būti tuščias</string>

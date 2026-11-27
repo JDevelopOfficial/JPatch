@@ -672,7 +672,7 @@ For at vise 'Lydspor'-menuen skal du ændre 'Spoof video streams' til enhver kli
   <!-- 'On-the-go' should be translated using the same localized wording YouTube displays for the menu item. -->
   <string name="morphe_on_the_go_title">Aktiver JPatch på farten</string>
   <!-- 'On-the-go' should be translated using the same localized wording YouTube displays for the menu item. -->
-  <string name="morphe_on_the_go_summary">Player flyout \'På farten\' åbner Morphes brugerdefinerede afspillerkontrol</string>
+  <string name="morphe_on_the_go_summary">Player flyout \'På farten\' åbner JPatchs brugerdefinerede afspillerkontrol</string>
   <!-- 'On-the-go' should be translated using the same localized wording YouTube displays for the menu item. -->
   <string name="morphe_on_the_go_panel_title">På farten</string>
   <string name="morphe_on_the_go_audio_mode">Skift til lydtilstand</string>

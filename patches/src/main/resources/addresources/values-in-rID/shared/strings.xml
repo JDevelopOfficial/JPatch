@@ -54,7 +54,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_name_default_item">Bawaan</string>
   <string name="morphe_settings_name_entry_2">Ekstra</string>
   <string name="morphe_settings_name_entry_3">Tweak</string>
-  <string name="morphe_settings_name_entry_4">Saatnya berubah</string>
+  <string name="morphe_settings_name_entry_4">JPatch</string>
   <string name="morphe_settings_name_custom_item">Kustom</string>
   <string name="morphe_settings_name_custom_item_hint">Masukkan nama</string>
   <string name="morphe_settings_name_empty_warning">Nama tidak boleh kosong</string>
@@ -117,7 +117,7 @@ Untuk menerjemahkan bahasa baru atau meningkatkan terjemahan yang sudah ada, kun
   <string name="morphe_debug_level_entry_debug">Debug</string>
   <string name="morphe_debug_level_entry_verbose">Verbose</string>
   <string name="morphe_debug_toast_on_error_title">Tampilkan pesan timbul pada kesalahan JPatch</string>
-  <string name="morphe_debug_toast_on_error_user_dialog_message">"Mematikan pesan timbul kesalahan menyembunyikan semua pemberitahuan kesalahan Morphe.
+  <string name="morphe_debug_toast_on_error_user_dialog_message">"Mematikan pesan timbul kesalahan menyembunyikan semua pemberitahuan kesalahan JPatch.
 
 Anda tidak akan diberi tahu tentang kejadian yang tidak terduga"</string>
   <string name="morphe_debug_export_logs_title">Ekspor pencatatan debug</string>

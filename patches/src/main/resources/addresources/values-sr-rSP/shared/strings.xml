@@ -54,7 +54,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_name_default_item">Подразумеван</string>
   <string name="morphe_settings_name_entry_2">Додатно</string>
   <string name="morphe_settings_name_entry_3">Побољшања</string>
-  <string name="morphe_settings_name_entry_4">Време морфинга</string>
+  <string name="morphe_settings_name_entry_4">JPatch</string>
   <string name="morphe_settings_name_custom_item">Обичај</string>
   <string name="morphe_settings_name_custom_item_hint">Унесите име</string>
   <string name="morphe_settings_name_empty_warning">Име не може бити празно</string>

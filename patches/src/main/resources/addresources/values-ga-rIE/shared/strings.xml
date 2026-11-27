@@ -54,7 +54,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_name_default_item">Réamhshocrú</string>
   <string name="morphe_settings_name_entry_2">Breiseáin</string>
   <string name="morphe_settings_name_entry_3">Coigeartuithe</string>
-  <string name="morphe_settings_name_entry_4">Am morphing</string>
+  <string name="morphe_settings_name_entry_4">JPatch</string>
   <string name="morphe_settings_name_custom_item">Saincheaptha</string>
   <string name="morphe_settings_name_custom_item_hint">Cuir isteach ainm</string>
   <string name="morphe_settings_name_empty_warning">Ní féidir an t-ainm a fhágáil folamh</string>

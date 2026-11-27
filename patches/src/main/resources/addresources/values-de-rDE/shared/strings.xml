@@ -54,7 +54,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_name_default_item">Standard</string>
   <string name="morphe_settings_name_entry_2">Zusatzoptionen</string>
   <string name="morphe_settings_name_entry_3">Feinabstimmungen</string>
-  <string name="morphe_settings_name_entry_4">Morphing-Zeit</string>
+  <string name="morphe_settings_name_entry_4">JPatch</string>
   <string name="morphe_settings_name_custom_item">Benutzerdefiniert</string>
   <string name="morphe_settings_name_custom_item_hint">Name eingeben</string>
   <string name="morphe_settings_name_empty_warning">Name darf nicht leer sein</string>

@@ -54,7 +54,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_name_default_item">डिफॉल्ट</string>
   <string name="morphe_settings_name_entry_2">इतर</string>
   <string name="morphe_settings_name_entry_3">ट्विक्स</string>
-  <string name="morphe_settings_name_entry_4">मॉर्फिंग वेळ</string>
+  <string name="morphe_settings_name_entry_4">JPatch</string>
   <string name="morphe_settings_name_custom_item">कस्टम</string>
   <string name="morphe_settings_name_custom_item_hint">नाव प्रविष्ट करा</string>
   <string name="morphe_settings_name_empty_warning">नाव रिकामे असू शकत नाही</string>

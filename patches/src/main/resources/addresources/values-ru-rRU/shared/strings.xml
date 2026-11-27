@@ -54,7 +54,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_name_default_item">По умолчанию</string>
   <string name="morphe_settings_name_entry_2">Прочее</string>
   <string name="morphe_settings_name_entry_3">Дополнительно</string>
-  <string name="morphe_settings_name_entry_4">Время перевоплощения</string>
+  <string name="morphe_settings_name_entry_4">JPatch</string>
   <string name="morphe_settings_name_custom_item">Пользовательское</string>
   <string name="morphe_settings_name_custom_item_hint">Укажите название</string>
   <string name="morphe_settings_name_empty_warning">Поле имени не может быть пустым</string>
@@ -117,7 +117,7 @@ Second \"item\" text"</string>
   <string name="morphe_debug_level_entry_debug">Отладка</string>
   <string name="morphe_debug_level_entry_verbose">Подробно</string>
   <string name="morphe_debug_toast_on_error_title">Показать всплывающее уведомление при ошибке JPatch</string>
-  <string name="morphe_debug_toast_on_error_user_dialog_message">"Отключение всплывающих уведомлений об ошибках скроет все сообщения об ошибках Morphe.
+  <string name="morphe_debug_toast_on_error_user_dialog_message">"Отключение всплывающих уведомлений об ошибках скроет все сообщения об ошибках JPatch.
 
 Вы не будете уведомлены о каких-либо непредвиденных событиях"</string>
   <string name="morphe_debug_export_logs_title">Экспорт журналов отладки</string>

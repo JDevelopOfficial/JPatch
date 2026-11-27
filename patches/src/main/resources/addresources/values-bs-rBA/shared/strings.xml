@@ -54,7 +54,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_name_default_item">Zadano</string>
   <string name="morphe_settings_name_entry_2">Dodaci</string>
   <string name="morphe_settings_name_entry_3">Prilagodbe</string>
-  <string name="morphe_settings_name_entry_4">Vrijeme morfiranja</string>
+  <string name="morphe_settings_name_entry_4">JPatch</string>
   <string name="morphe_settings_name_custom_item">Prilagođeno</string>
   <string name="morphe_settings_name_custom_item_hint">Unesite naziv</string>
   <string name="morphe_settings_name_empty_warning">Naziv ne može biti prazan</string>

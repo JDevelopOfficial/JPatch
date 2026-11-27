@@ -105,7 +105,7 @@ Second \"item\" text"</string>
   <string name="morphe_custom_branding_notification_icon_entry_1">ከመተግበሪያው ምልክት ጋር አመሳስል</string>
   <string name="morphe_custom_branding_notification_icon_entry_3">JPatch play</string>
   <!-- misc.dns.checkWatchHistoryDomainNameResolutionPatch -->
-  <string name="morphe_check_watch_history_domain_name_dialog_title">የMorphe ማሳሰቢያ</string>
+  <string name="morphe_check_watch_history_domain_name_dialog_title">የJPatch ማሳሰቢያ</string>
   <string name="morphe_check_watch_history_domain_name_dialog_message">የተመለከቱት ታሪክ እየተቀመጠ አይደለም።&lt;br&gt;&lt;br&gt;ይህ በአብዛኛው በDNS ማስታወቂያ ማገጃ ወይም በኔትወርክ ፕሮክሲ ምክንያት የሚከሰት ነው።&lt;br&gt;&lt;br&gt;ይህንን ለማስተካከል &lt;b&gt;s.youtube.com&lt;/b&gt;ን በነጭ ዝርዝር ውስጥ ያስገቡ ወይም ሁሉንም የDNS ማገጃዎች እና ፕሮክሲዎች ያጥፉ</string>
   <string name="morphe_check_watch_history_domain_name_dialog_ignore">እንደገና አታሳይ</string>
   <!-- misc.spoof.spoofVideoStreamsPatch -->
@@ -167,7 +167,7 @@ Android System WebView ለመክፈት OKን ይንኩ።"</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_success_dialog_title">በተሳካ ሁኔታ ገብተዋል</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_success_dialog_message">"ማረጋገጫ ተቀምጧል
 
-• የMorphe ቅንብሮች የAndroid VR ማረጋገጫን ወደ ውስጥ አያስገቡም/ወደ ውጭ አይልኩም
+• የJPatch ቅንብሮች የAndroid VR ማረጋገጫን ወደ ውስጥ አያስገቡም/ወደ ውጭ አይልኩም
 • ይህ መተግበሪያ ለ6 ወራት ጥቅም ላይ ካልዋለ Google ይህን ማረጋገጫ ያስወግደዋል
 • የGoogle የይለፍ ቃልዎን ከቀየሩ ወይም ይህን መሣሪያ ከGoogle ቅንብሮችዎ ካስወገዱ እንደገና መግባት ይኖርብዎታል"</string>
   <string name="morphe_spoof_video_streams_sign_in_mweb_about_title">የዌብ መግቢያ</string>

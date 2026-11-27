@@ -54,7 +54,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_name_default_item">Standart</string>
   <string name="morphe_settings_name_entry_2">Qo\'shimchalar</string>
   <string name="morphe_settings_name_entry_3">Tuzatishlar</string>
-  <string name="morphe_settings_name_entry_4">Morfing vaqti</string>
+  <string name="morphe_settings_name_entry_4">JPatch</string>
   <string name="morphe_settings_name_custom_item">Maxsus</string>
   <string name="morphe_settings_name_custom_item_hint">Nom kiriting</string>
   <string name="morphe_settings_name_empty_warning">Nom bo\'sh bo\'lishi mumkin emas</string>

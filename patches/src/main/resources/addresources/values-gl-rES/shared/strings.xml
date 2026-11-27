@@ -54,7 +54,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_name_default_item">Predefinido</string>
   <string name="morphe_settings_name_entry_2">Extras</string>
   <string name="morphe_settings_name_entry_3">Ajustes</string>
-  <string name="morphe_settings_name_entry_4">Tempo de morfado</string>
+  <string name="morphe_settings_name_entry_4">JPatch</string>
   <string name="morphe_settings_name_custom_item">Personalizado</string>
   <string name="morphe_settings_name_custom_item_hint">Introduce un nome</string>
   <string name="morphe_settings_name_empty_warning">O nome non pode estar baleiro</string>
@@ -117,7 +117,7 @@ Para traducir novas linguas ou mellorar as traducións existentes, visita morphe
   <string name="morphe_debug_level_entry_debug">Depuración</string>
   <string name="morphe_debug_level_entry_verbose">Detallado</string>
   <string name="morphe_debug_toast_on_error_title">Mostrar mensaxe toast en caso de erro de JPatch</string>
-  <string name="morphe_debug_toast_on_error_user_dialog_message">"Desactivar as mensaxes toast en caso de erro ocultará tódalas notificacións de erros de Morphe.
+  <string name="morphe_debug_toast_on_error_user_dialog_message">"Desactivar as mensaxes toast en caso de erro ocultará tódalas notificacións de erros de JPatch.
 
 Non se che notificará de ningún evento inesperado"</string>
   <string name="morphe_debug_export_logs_title">Exportar rexistros de depuración</string>

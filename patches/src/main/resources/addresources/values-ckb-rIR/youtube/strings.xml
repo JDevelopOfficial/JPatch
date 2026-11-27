@@ -458,7 +458,7 @@ Second \"item\" text"</string>
   <string name="morphe_hide_comments_none_yet_title">شاردنی پێشنرووی \'تا ئێستا هیچ کۆمێنتێک نییە\'</string>
   <string name="morphe_hide_comments_preview_comment_title">شاردنەوەی پێشبینینی کۆمێنت</string>
   <string name="morphe_hide_comments_preview_comment_summary">پێش کردنەوەی بەشی کۆمێنتەکان، پێشبینینی کۆمێنت لە ژێر ڤیدیۆکە دەشارێتەوە</string>
-  <string name="morphe_hide_comments_preview_comment_hidden">کۆمێنتەکە لەلایەن Morpheـەوە شاردراوەتەوە…</string>
+  <string name="morphe_hide_comments_preview_comment_hidden">کۆمێنتەکە لەلایەن JPatchـەوە شاردراوەتەوە…</string>
   <string name="morphe_hide_comments_preview_comment_cards_title">شاردنەوەی کارتەکانی پێشبینینی کۆمێنت</string>
   <string name="morphe_hide_comments_preview_comment_cards_summary">کارتە لێخوڕەکان و نیشاندەری لاپەڕەی کە لەسەر دوگمەی کۆمێنتەکان پیشان دەدرێت دەشارێتەوە</string>
   <string name="morphe_hide_comments_timed_reactions_title">شاردنەوەی کاردانەوە کاتدارەکان</string>

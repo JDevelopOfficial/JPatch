@@ -62,8 +62,8 @@ Käyttääksesi vanhempaa versiota, sinun on &lt;b&gt;poistettava&lt;/b&gt; Redd
   <string name="morphe_hide_discover_button_title">Piilota Löydä tai Yhteisöt-painike</string>
   <string name="morphe_hide_games_button_title">Piilota Pelit-painike</string>
   <string name="morphe_screen_sidebar_title">Sivupalkki</string>
-  <string name="morphe_settings_in_sidebar_title">Näytä Morphen asetukset</string>
-  <string name="morphe_settings_in_sidebar_summary">Näyttää Morphen asetukset sivupalkin yläreunassa</string>
+  <string name="morphe_settings_in_sidebar_title">Näytä JPatchn asetukset</string>
+  <string name="morphe_settings_in_sidebar_summary">Näyttää JPatchn asetukset sivupalkin yläreunassa</string>
   <string name="morphe_hide_popular_shelf_title">Piilota Suositut-hylly</string>
   <string name="morphe_hide_latest_shelf_title">Piilota Uusimmat-hylly</string>
   <string name="morphe_hide_discover_communities_shelf_title">Piilota \"Löydä yhteisöjä\" -hylly</string>

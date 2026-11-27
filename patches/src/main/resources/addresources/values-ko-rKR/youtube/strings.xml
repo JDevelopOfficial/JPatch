@@ -457,7 +457,7 @@ Second \"item\" text"</string>
   <string name="morphe_hide_comments_none_yet_title">\'아직 댓글이 없습니다\' 미리보기 숨기기</string>
   <string name="morphe_hide_comments_preview_comment_title">댓글 미리보기 숨기기</string>
   <string name="morphe_hide_comments_preview_comment_summary">전체 댓글 섹션을 열기 전에 동영상 아래에 있는 댓글 미리보기를 숨깁니다</string>
-  <string name="morphe_hide_comments_preview_comment_hidden">Morphe에 의해 댓글이 숨겨졌습니다</string>
+  <string name="morphe_hide_comments_preview_comment_hidden">JPatch에 의해 댓글이 숨겨졌습니다</string>
   <string name="morphe_hide_comments_preview_comment_cards_title">댓글 미리보기 카드 숨기기</string>
   <string name="morphe_hide_comments_preview_comment_cards_summary">댓글 버튼에 표시되는 슬라이딩 카드와 페이지 표시기를 숨깁니다</string>
   <string name="morphe_hide_comments_timed_reactions_title">실시간 이모티콘 리액션 숨기기</string>

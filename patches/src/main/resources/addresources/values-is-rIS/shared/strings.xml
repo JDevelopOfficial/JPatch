@@ -54,7 +54,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_name_default_item">Sjálfgefið</string>
   <string name="morphe_settings_name_entry_2">Viðbætur</string>
   <string name="morphe_settings_name_entry_3">Fínstillingar</string>
-  <string name="morphe_settings_name_entry_4">Morphing-tími</string>
+  <string name="morphe_settings_name_entry_4">JPatch</string>
   <string name="morphe_settings_name_custom_item">Sérsniðið</string>
   <string name="morphe_settings_name_custom_item_hint">Sláðu inn heiti</string>
   <string name="morphe_settings_name_empty_warning">Heitið má ekki vera tómt</string>

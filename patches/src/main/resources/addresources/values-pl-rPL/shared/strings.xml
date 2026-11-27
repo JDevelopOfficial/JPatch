@@ -54,7 +54,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_name_default_item">Domyślna</string>
   <string name="morphe_settings_name_entry_2">Dodatki</string>
   <string name="morphe_settings_name_entry_3">Modyfikacje</string>
-  <string name="morphe_settings_name_entry_4">Czas na morfowanie</string>
+  <string name="morphe_settings_name_entry_4">JPatch</string>
   <string name="morphe_settings_name_custom_item">Własna</string>
   <string name="morphe_settings_name_custom_item_hint">Wprowadź nazwę</string>
   <string name="morphe_settings_name_empty_warning">Nazwa nie może być pusta</string>
@@ -117,7 +117,7 @@ Aby przetłumaczyć aplikację na nowe języki lub poprawić istniejące tłumac
   <string name="morphe_debug_level_entry_debug">Debugowanie</string>
   <string name="morphe_debug_level_entry_verbose">Szczegółowe</string>
   <string name="morphe_debug_toast_on_error_title">Pokaż powiadomienie o błędzie JPatch</string>
-  <string name="morphe_debug_toast_on_error_user_dialog_message">"Wyłączenie tej opcji ukrywa wszystkie komunikaty o błędach Morphe.
+  <string name="morphe_debug_toast_on_error_user_dialog_message">"Wyłączenie tej opcji ukrywa wszystkie komunikaty o błędach JPatch.
 
 Nie dostaniesz informacji o żadnych nieoczekiwanych zdarzeniach"</string>
   <string name="morphe_debug_export_logs_title">Eksportuj logi debugowania</string>

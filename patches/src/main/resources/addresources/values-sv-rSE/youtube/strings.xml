@@ -672,7 +672,7 @@ För att visa menyn 'Ljudspår', ändra 'Förfalska videostreamar' till valfri k
   <!-- 'On-the-go' should be translated using the same localized wording YouTube displays for the menu item. -->
   <string name="morphe_on_the_go_title">Aktivera JPatch på språng</string>
   <!-- 'On-the-go' should be translated using the same localized wording YouTube displays for the menu item. -->
-  <string name="morphe_on_the_go_summary">Spelarens flytmeny \"På språng\" öppnar Morphes anpassade spelarkontroller</string>
+  <string name="morphe_on_the_go_summary">Spelarens flytmeny \"På språng\" öppnar JPatchs anpassade spelarkontroller</string>
   <!-- 'On-the-go' should be translated using the same localized wording YouTube displays for the menu item. -->
   <string name="morphe_on_the_go_panel_title">På språng</string>
   <string name="morphe_on_the_go_audio_mode">Byt till ljudläge</string>

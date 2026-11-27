@@ -54,7 +54,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_name_default_item">Par défaut</string>
   <string name="morphe_settings_name_entry_2">Suppléments</string>
   <string name="morphe_settings_name_entry_3">Ajustements</string>
-  <string name="morphe_settings_name_entry_4">L\'heure de la métamorphose</string>
+  <string name="morphe_settings_name_entry_4">JPatch</string>
   <string name="morphe_settings_name_custom_item">Personnalisé</string>
   <string name="morphe_settings_name_custom_item_hint">Entrez un nom</string>
   <string name="morphe_settings_name_empty_warning">Le nom ne peut pas être vide</string>
@@ -118,7 +118,7 @@ Pour traduire de nouvelles langues ou améliorer les traductions existantes, vis
   <string name="morphe_debug_level_entry_debug">Débogage</string>
   <string name="morphe_debug_level_entry_verbose">Détaillé</string>
   <string name="morphe_debug_toast_on_error_title">Afficher une notification en cas d\'erreur de JPatch</string>
-  <string name="morphe_debug_toast_on_error_user_dialog_message">"Désactiver les notifications toast d'erreur masque toutes les notifications d'erreur de Morphe.
+  <string name="morphe_debug_toast_on_error_user_dialog_message">"Désactiver les notifications toast d'erreur masque toutes les notifications d'erreur de JPatch.
 
 Vous ne serez averti d'aucun événement inattendu"</string>
   <string name="morphe_debug_export_logs_title">Exporter les journaux de débogage</string>

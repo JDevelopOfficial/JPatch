@@ -54,7 +54,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_name_default_item">Звычайны</string>
   <string name="morphe_settings_name_entry_2">Дадатковае</string>
   <string name="morphe_settings_name_entry_3">Твікі</string>
-  <string name="morphe_settings_name_entry_4">Час марфінгу</string>
+  <string name="morphe_settings_name_entry_4">JPatch</string>
   <string name="morphe_settings_name_custom_item">Карыстальніцкае</string>
   <string name="morphe_settings_name_custom_item_hint">Увядзіце імя</string>
   <string name="morphe_settings_name_empty_warning">Імя не можа быць пустым</string>
@@ -117,7 +117,7 @@ Second \"item\" text"</string>
   <string name="morphe_debug_level_entry_debug">Адладка</string>
   <string name="morphe_debug_level_entry_verbose">Падрабязна</string>
   <string name="morphe_debug_toast_on_error_title">Паказваць паведамленне пры памылцы JPatch</string>
-  <string name="morphe_debug_toast_on_error_user_dialog_message">"Выключаючы паведамленні аб памылках, вы схаваеце ўсе паведамленні аб памылках Morphe.
+  <string name="morphe_debug_toast_on_error_user_dialog_message">"Выключаючы паведамленні аб памылках, вы схаваеце ўсе паведамленні аб памылках JPatch.
 
 Вы не будзеце атрымліваць паведамленні аб любых нечаканых падзеях"</string>
   <string name="morphe_debug_export_logs_title">Экспартаваць лагі адладкі</string>

@@ -457,7 +457,7 @@ Rajoitukset:
   <string name="morphe_hide_comments_none_yet_title">Piilota \"Ei vielä kommentteja\" -esikatselu</string>
   <string name="morphe_hide_comments_preview_comment_title">Piilota kommentin esikatselu</string>
   <string name="morphe_hide_comments_preview_comment_summary">Piilottaa kommenttien esikatselun videon alta ennen kommenttiosion avaamista</string>
-  <string name="morphe_hide_comments_preview_comment_hidden">Morphen piilottama kommentti…</string>
+  <string name="morphe_hide_comments_preview_comment_hidden">JPatchn piilottama kommentti…</string>
   <string name="morphe_hide_comments_preview_comment_cards_title">Piilota esikatselukummenttikortit</string>
   <string name="morphe_hide_comments_preview_comment_cards_summary">Piilottaa kommenttipainikkeessa näkyvät liukuvat kortit ja sivun osoittimen</string>
   <string name="morphe_hide_comments_timed_reactions_title">Piilota ajoitetut reaktiot</string>
@@ -672,7 +672,7 @@ Jos haluat näyttää ääniraitavalikon, vaihda \"Naamioi videovirrat\" -asetuk
   <!-- 'On-the-go' should be translated using the same localized wording YouTube displays for the menu item. -->
   <string name="morphe_on_the_go_title">Ota JPatch käyttöön liikkeellä ollessa</string>
   <!-- 'On-the-go' should be translated using the same localized wording YouTube displays for the menu item. -->
-  <string name="morphe_on_the_go_summary">Soittimen \'Liikkumalla\' -valikko avaa Morphen mukautetut soittimen ohjaimet</string>
+  <string name="morphe_on_the_go_summary">Soittimen \'Liikkumalla\' -valikko avaa JPatchn mukautetut soittimen ohjaimet</string>
   <!-- 'On-the-go' should be translated using the same localized wording YouTube displays for the menu item. -->
   <string name="morphe_on_the_go_panel_title">Liikkumalla</string>
   <string name="morphe_on_the_go_audio_mode">Vaihda äänitilaan</string>
@@ -918,8 +918,8 @@ Tieto: Ei välttämättä toimi suoratoistoissa"</string>
   <string name="morphe_queue_type_title">Seuraavaksi jonossa -toiminnon tyyppi</string>
   <string name="morphe_queue_type_entry_1">Oletus</string>
   <string name="morphe_queue_type_entry_2">Alkuperäinen jono</string>
-  <string name="morphe_queue_type_entry_3">Morphen jono</string>
-  <string name="morphe_queue_type_entry_4">Morphen jono asiakaspuolella</string>
+  <string name="morphe_queue_type_entry_3">JPatchn jono</string>
+  <string name="morphe_queue_type_entry_4">JPatchn jono asiakaspuolella</string>
   <string name="morphe_local_queue_sheet_title">Jono</string>
   <string name="morphe_local_queue_open">Jono (%s)</string>
   <string name="morphe_local_queue_clear">Tyhjennä kaikki</string>

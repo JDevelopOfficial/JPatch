@@ -54,7 +54,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_name_default_item">Privzeto</string>
   <string name="morphe_settings_name_entry_2">Dodatki</string>
   <string name="morphe_settings_name_entry_3">Prilagoditve</string>
-  <string name="morphe_settings_name_entry_4">Čas morfiranja</string>
+  <string name="morphe_settings_name_entry_4">JPatch</string>
   <string name="morphe_settings_name_custom_item">Prilagoditve</string>
   <string name="morphe_settings_name_custom_item_hint">Vnesite ime</string>
   <string name="morphe_settings_name_empty_warning">Ime ne sme biti prazno</string>
@@ -116,7 +116,7 @@ Za prevajanje novih jezikov ali izboljšanje že obstoječih prevodov obiščite
   <string name="morphe_debug_level_entry_debug">Razhroščevanje</string>
   <string name="morphe_debug_level_entry_verbose">Podroben</string>
   <string name="morphe_debug_toast_on_error_title">Prikaži pojavno okno z napako JPatch</string>
-  <string name="morphe_debug_toast_on_error_user_dialog_message">"Izklop napak toast skrije vsa obvestila o napakah Morphe.
+  <string name="morphe_debug_toast_on_error_user_dialog_message">"Izklop napak toast skrije vsa obvestila o napakah JPatch.
 
 Ne boste obveščeni o nepredvidenih dogodkih"</string>
   <string name="morphe_debug_export_logs_title">Izvozi dnevnike za odpravljanje napak</string>

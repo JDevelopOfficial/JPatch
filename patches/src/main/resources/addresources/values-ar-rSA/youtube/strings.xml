@@ -458,7 +458,7 @@ Second \"item\" text"</string>
   <string name="morphe_hide_comments_none_yet_title">إخفاء عرض \'ليس هناك أي تعليقات حتى الآن\'</string>
   <string name="morphe_hide_comments_preview_comment_title">إخفاء تعليق المعاينة</string>
   <string name="morphe_hide_comments_preview_comment_summary">يخفي عرض التعليق أسفل الفيديو قبل فتح قسم التعليقات</string>
-  <string name="morphe_hide_comments_preview_comment_hidden">تم إخفاء التعليق بواسطة Morphe...</string>
+  <string name="morphe_hide_comments_preview_comment_hidden">تم إخفاء التعليق بواسطة JPatch...</string>
   <string name="morphe_hide_comments_preview_comment_cards_title">إخفاء بطاقات عرض التعليق</string>
   <string name="morphe_hide_comments_preview_comment_cards_summary">يخفي البطاقات المنزلقة ومؤشر الصفحات المعروض على زر التعليقات</string>
   <string name="morphe_hide_comments_timed_reactions_title">إخفاء ردود الفعل المؤقتة</string>

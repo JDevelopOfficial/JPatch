@@ -54,7 +54,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_name_default_item">Predvolený</string>
   <string name="morphe_settings_name_entry_2">Rozšírenia</string>
   <string name="morphe_settings_name_entry_3">Vylepšenia</string>
-  <string name="morphe_settings_name_entry_4">Čas morfovania</string>
+  <string name="morphe_settings_name_entry_4">JPatch</string>
   <string name="morphe_settings_name_custom_item">Vlastná</string>
   <string name="morphe_settings_name_custom_item_hint">Zadajte názov</string>
   <string name="morphe_settings_name_empty_warning">Názov nesmie byť prázdny</string>

@@ -54,7 +54,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_name_default_item">Implicit</string>
   <string name="morphe_settings_name_entry_2">Suplimentar</string>
   <string name="morphe_settings_name_entry_3">Ajustări</string>
-  <string name="morphe_settings_name_entry_4">Timp de morfing</string>
+  <string name="morphe_settings_name_entry_4">JPatch</string>
   <string name="morphe_settings_name_custom_item">Personalizat</string>
   <string name="morphe_settings_name_custom_item_hint">Introduceți un nume</string>
   <string name="morphe_settings_name_empty_warning">Numele nu poate fi gol</string>
@@ -116,7 +116,7 @@ Pentru a traduce limbi noi sau pentru a îmbunătăți traducerile existente, vi
   <string name="morphe_debug_level_entry_debug">Depanare</string>
   <string name="morphe_debug_level_entry_verbose">Detaliat</string>
   <string name="morphe_debug_toast_on_error_title">Arată toast la eroare JPatch</string>
-  <string name="morphe_debug_toast_on_error_user_dialog_message">"Oprirea toasturilor de eroare ascunde toate notificările de eroare Morphe.
+  <string name="morphe_debug_toast_on_error_user_dialog_message">"Oprirea toasturilor de eroare ascunde toate notificările de eroare JPatch.
 
 Nu veți fi notificat de niciun eveniment neașteptat"</string>
   <string name="morphe_debug_export_logs_title">Exportare jurnale de depanare</string>

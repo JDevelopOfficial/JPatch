@@ -672,7 +672,7 @@ Chun an roghchlár ‘Audio Track’ a thaispeáint, athraigh ‘Spoof video str
   <!-- 'On-the-go' should be translated using the same localized wording YouTube displays for the menu item. -->
   <string name="morphe_on_the_go_title">Cumasaigh JPatch ar an toirt</string>
   <!-- 'On-the-go' should be translated using the same localized wording YouTube displays for the menu item. -->
-  <string name="morphe_on_the_go_summary">Osclaíonn an roghchlár aníos ‘ar an dul’ rialuithe imreora saincheaptha Morphe.</string>
+  <string name="morphe_on_the_go_summary">Osclaíonn an roghchlár aníos ‘ar an dul’ rialuithe imreora saincheaptha JPatch.</string>
   <!-- 'On-the-go' should be translated using the same localized wording YouTube displays for the menu item. -->
   <string name="morphe_on_the_go_panel_title">Ar an mbóthar</string>
   <string name="morphe_on_the_go_audio_mode">Athraigh go mód fuaime</string>

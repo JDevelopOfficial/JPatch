@@ -62,8 +62,8 @@ Second \"item\" text"</string>
   <string name="morphe_hide_discover_button_title">የዲስከቨር ወይም የኮሙኒቲዎች ቁልፍን ደብቅ</string>
   <string name="morphe_hide_games_button_title">የጨዋታዎች ቁልፍን ደብቅ</string>
   <string name="morphe_screen_sidebar_title">ሳይድባር</string>
-  <string name="morphe_settings_in_sidebar_title">የMorphe ቅንብሮችን አሳይ</string>
-  <string name="morphe_settings_in_sidebar_summary">የMorphe ቅንብሮችን በጎን አሞሌው አናት ላይ ያሳያል</string>
+  <string name="morphe_settings_in_sidebar_title">የJPatch ቅንብሮችን አሳይ</string>
+  <string name="morphe_settings_in_sidebar_summary">የJPatch ቅንብሮችን በጎን አሞሌው አናት ላይ ያሳያል</string>
   <string name="morphe_hide_popular_shelf_title">የታዋቂውን መደርደሪያ ደብቅ</string>
   <string name="morphe_hide_latest_shelf_title">የቅርብ ጊዜውን መደርደሪያ ደብቅ</string>
   <string name="morphe_hide_discover_communities_shelf_title">\'ማህበረሰቦችን አግኝ\' መደርደሪያን ደብቅ</string>

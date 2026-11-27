@@ -28,7 +28,7 @@ Second \"item\" text"</string>
   <!-- String is also duplicated in Reddit import / export preference -->
   <string name="morphe_settings_import">Uvoz</string>
   <string name="morphe_settings_import_copy">Kopiraj</string>
-  <string name="morphe_settings_import_reset">Podešavanja Morphea su vraćena na podrazumevane vrednosti</string>
+  <string name="morphe_settings_import_reset">Podešavanja JPatcha su vraćena na podrazumevane vrednosti</string>
   <string name="morphe_settings_import_success">Uvezeno %s podešavanja</string>
   <string name="morphe_settings_import_failure_parse">Neuspešan uvoz: %s</string>
   <string name="morphe_settings_navigate_up">Idi gore</string>
@@ -54,19 +54,19 @@ Second \"item\" text"</string>
   <string name="morphe_settings_name_default_item">Podrazumevana</string>
   <string name="morphe_settings_name_entry_2">Dodaci</string>
   <string name="morphe_settings_name_entry_3">Podešavanja</string>
-  <string name="morphe_settings_name_entry_4">Vreme morfinga</string>
+  <string name="morphe_settings_name_entry_4">JPatch</string>
   <string name="morphe_settings_name_custom_item">Prilagođeno</string>
   <string name="morphe_settings_name_custom_item_hint">Unesite naziv</string>
   <string name="morphe_settings_name_empty_warning">Naziv ne može biti prazan</string>
-  <string name="morphe_show_menu_icons_title">Prikaži ikonice podešavanja Morphea</string>
+  <string name="morphe_show_menu_icons_title">Prikaži ikonice podešavanja JPatcha</string>
   <string name="morphe_settings_menu_copy_path">Kopirano: %s</string>
-  <string name="morphe_language_title">Jezik Morphea</string>
+  <string name="morphe_language_title">Jezik JPatcha</string>
   <string name="morphe_language_user_dialog_message">"Prevodi za neke jezike mogu nedostajati ili biti nepotpuni.
 
 Da biste preveli nove jezike ili poboljšali postojeće prevode, posetite morphe.software/translate"</string>
   <string name="morphe_language_DEFAULT">Jezik aplikacije</string>
   <string name="morphe_pref_import_export_title">Uvoz / Izvoz</string>
-  <string name="morphe_pref_import_export_summary">Uvoz / Izvoz podešavanja Morphea</string>
+  <string name="morphe_pref_import_export_summary">Uvoz / Izvoz podešavanja JPatcha</string>
   <string name="morphe_settings_import_file">Uvoz iz fajla</string>
   <string name="morphe_settings_import_file_success">Podešavanja su uspešno uvezena, dodirnite Sačuvaj da biste primenili</string>
   <string name="morphe_settings_import_file_failed">Neuspešan uvoz podešavanja</string>
@@ -116,8 +116,8 @@ Da biste preveli nove jezike ili poboljšali postojeće prevode, posetite morphe
   <string name="morphe_debug_level_entry_disabled">Onemogućen</string>
   <string name="morphe_debug_level_entry_debug">Otklanjanje grešaka</string>
   <string name="morphe_debug_level_entry_verbose">Detaljno</string>
-  <string name="morphe_debug_toast_on_error_title">Prikaži iskačuće obaveštenje pri grešci s Morpheom</string>
-  <string name="morphe_debug_toast_on_error_user_dialog_message">"Isključivanje iskačućih obaveštenja o greškama sakriva sve obaveštenja o greškama u Morpheu.
+  <string name="morphe_debug_toast_on_error_title">Prikaži iskačuće obaveštenje pri grešci s JPatchom</string>
+  <string name="morphe_debug_toast_on_error_user_dialog_message">"Isključivanje iskačućih obaveštenja o greškama sakriva sve obaveštenja o greškama u JPatchu.
 
 Nećete biti obavešteni ni o kakvim neočekivanim događajima"</string>
   <string name="morphe_debug_export_logs_title">Izvezi evidencije otklanjanja grešaka</string>

@@ -54,7 +54,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_name_default_item">پیش‌فرض</string>
   <string name="morphe_settings_name_entry_2">موارد اضافی</string>
   <string name="morphe_settings_name_entry_3">ریزتنظیمات</string>
-  <string name="morphe_settings_name_entry_4">زمان تغییر</string>
+  <string name="morphe_settings_name_entry_4">JPatch</string>
   <string name="morphe_settings_name_custom_item">سفارشی</string>
   <string name="morphe_settings_name_custom_item_hint">نامی وارد کنید</string>
   <string name="morphe_settings_name_empty_warning">نام نمی‌تواند خالی باشد</string>

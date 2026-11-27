@@ -54,7 +54,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_name_default_item">ডিফল্ট</string>
   <string name="morphe_settings_name_entry_2">অতিরিক্ত</string>
   <string name="morphe_settings_name_entry_3">টুইকস</string>
-  <string name="morphe_settings_name_entry_4">মরফিং সময়</string>
+  <string name="morphe_settings_name_entry_4">JPatch</string>
   <string name="morphe_settings_name_custom_item">কাস্টম</string>
   <string name="morphe_settings_name_custom_item_hint">একটি নাম লিখুন</string>
   <string name="morphe_settings_name_empty_warning">নাম খালি হতে পারবে না</string>

@@ -54,7 +54,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_name_default_item">預設</string>
   <string name="morphe_settings_name_entry_2">額外設定</string>
   <string name="morphe_settings_name_entry_3">微調</string>
-  <string name="morphe_settings_name_entry_4">變形時間</string>
+  <string name="morphe_settings_name_entry_4">JPatch</string>
   <string name="morphe_settings_name_custom_item">自訂</string>
   <string name="morphe_settings_name_custom_item_hint">輸入名稱</string>
   <string name="morphe_settings_name_empty_warning">名稱不可為空</string>

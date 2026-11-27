@@ -54,7 +54,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_name_default_item">Стандардно</string>
   <string name="morphe_settings_name_entry_2">Дополнителни</string>
   <string name="morphe_settings_name_entry_3">Прилагодувања</string>
-  <string name="morphe_settings_name_entry_4">Време на морфирање</string>
+  <string name="morphe_settings_name_entry_4">JPatch</string>
   <string name="morphe_settings_name_custom_item">По нарачка</string>
   <string name="morphe_settings_name_custom_item_hint">Внесете име</string>
   <string name="morphe_settings_name_empty_warning">Името не може да биде празно</string>
@@ -117,7 +117,7 @@ Second \"item\" text"</string>
   <string name="morphe_debug_level_entry_debug">Дебаг</string>
   <string name="morphe_debug_level_entry_verbose">Детално</string>
   <string name="morphe_debug_toast_on_error_title">Прикажи тост при грешка во JPatch</string>
-  <string name="morphe_debug_toast_on_error_user_dialog_message">"Исклучувањето на нотификациите за грешки ги крие сите нотификации за грешки од Morphe.
+  <string name="morphe_debug_toast_on_error_user_dialog_message">"Исклучувањето на нотификациите за грешки ги крие сите нотификации за грешки од JPatch.
 
 Нема да бидете известени за никакви неочекувани настани"</string>
   <string name="morphe_debug_export_logs_title">Извези дебаг дневници</string>

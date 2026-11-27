@@ -54,13 +54,13 @@ Second \"item\" text"</string>
   <string name="morphe_settings_name_default_item">Oletus</string>
   <string name="morphe_settings_name_entry_2">Lisäasetukset</string>
   <string name="morphe_settings_name_entry_3">Hienosäädöt</string>
-  <string name="morphe_settings_name_entry_4">Morphing-aika</string>
+  <string name="morphe_settings_name_entry_4">JPatch</string>
   <string name="morphe_settings_name_custom_item">Mukautettu</string>
   <string name="morphe_settings_name_custom_item_hint">Anna nimi</string>
   <string name="morphe_settings_name_empty_warning">Nimi ei voi olla tyhjä</string>
   <string name="morphe_show_menu_icons_title">Näytä JPatch-asetuskuvakkeet</string>
   <string name="morphe_settings_menu_copy_path">Kopioitu: %s</string>
-  <string name="morphe_language_title">Morphen kieli</string>
+  <string name="morphe_language_title">JPatchn kieli</string>
   <string name="morphe_language_user_dialog_message">"Joidenkin kielten käännökset saattavat puuttua tai olla puutteellisia.
 
 Kääntääksesi uusia kieliä tai parantaaksesi olemassa olevia käännöksiä, vieraile osoitteessa morphe.software/translate"</string>
@@ -116,7 +116,7 @@ Kääntääksesi uusia kieliä tai parantaaksesi olemassa olevia käännöksiä,
   <string name="morphe_debug_level_entry_disabled">Pois käytöstä</string>
   <string name="morphe_debug_level_entry_debug">Virheenkorjaus</string>
   <string name="morphe_debug_level_entry_verbose">Yksityiskohtainen</string>
-  <string name="morphe_debug_toast_on_error_title">Näytä toast-ilmoitus Morphen virhetilanteissa</string>
+  <string name="morphe_debug_toast_on_error_title">Näytä toast-ilmoitus JPatchn virhetilanteissa</string>
   <string name="morphe_debug_toast_on_error_user_dialog_message">"Virheilmoitusten poistaminen käytöstä piilottaa kaikki JPatch-virheilmoitukset.
 
 Et saa ilmoituksia mistään odottamattomista tapahtumista"</string>
@@ -202,7 +202,7 @@ Toiminta katosi aiemmin haussa, joten mukana voi olla useampi lippu tai jokin va
 Päivitä MicroG uusimpaan versioon v%2$s"</string>
   <string name="gms_core_dialog_update_text">Päivitä</string>
   <string name="gms_core_dialog_ignore_text">Ohita</string>
-  <string name="gms_core_dialog_conflict_message">"Asennettua MicroG-versiota ei suositella Morphen toimesta:
+  <string name="gms_core_dialog_conflict_message">"Asennettua MicroG-versiota ei suositella JPatchn toimesta:
 
 %s
 

@@ -54,7 +54,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_name_default_item">Verstek</string>
   <string name="morphe_settings_name_entry_2">Ekstras</string>
   <string name="morphe_settings_name_entry_3">Aanpassings</string>
-  <string name="morphe_settings_name_entry_4">Morphing-tyd</string>
+  <string name="morphe_settings_name_entry_4">JPatch</string>
   <string name="morphe_settings_name_custom_item">Pasgemaak</string>
   <string name="morphe_settings_name_custom_item_hint">Voer \'n naam in</string>
   <string name="morphe_settings_name_empty_warning">Naam kan nie leeg wees nie</string>

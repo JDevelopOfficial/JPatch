@@ -55,7 +55,7 @@ Second \"item\" text"</string>
     <string name="morphe_settings_name_entry_1" translatable="false">Premium</string>
     <string name="morphe_settings_name_entry_2">Extras</string>
     <string name="morphe_settings_name_entry_3">Tweaks</string>
-    <string name="morphe_settings_name_entry_4">Morphing time</string>
+    <string name="morphe_settings_name_entry_4">JPatch</string>
     <string name="morphe_settings_name_custom_item">Custom</string>
     <string name="morphe_settings_name_custom_item_hint">Enter a name</string>
     <string name="morphe_settings_name_empty_warning">Name cannot be empty</string>
@@ -264,7 +264,7 @@ If you want the most trouble free experience, then &lt;b>uninstall&lt;/b> this a
     <string name="morphe_patches_update_notice_entry_stable">Stable releases</string>
     <string name="morphe_patches_update_notice_entry_dev">Stable and dev releases</string>
     <string name="morphe_patches_update_notice_dialog_title">New patches available</string>
-    <string name="morphe_patches_update_notice_dialog_message">Morphe Patches &lt;b>%1$s&lt;/b> (current: %2$s)</string>
+    <string name="morphe_patches_update_notice_dialog_message">JPatch Patches &lt;b>%1$s&lt;/b> (current: %2$s)</string>
     <string name="morphe_patches_update_notice_dialog_features">✨ New features</string>
     <string name="morphe_patches_update_notice_dialog_fixes">🐛 Bug fixes</string>
     <string name="morphe_patches_update_notice_dialog_other">🚀 Other changes</string>

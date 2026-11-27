@@ -54,7 +54,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_name_default_item">Lalai</string>
   <string name="morphe_settings_name_entry_2">Ekstra</string>
   <string name="morphe_settings_name_entry_3">Ubah suai</string>
-  <string name="morphe_settings_name_entry_4">Masa morphing</string>
+  <string name="morphe_settings_name_entry_4">JPatch</string>
   <string name="morphe_settings_name_custom_item">Tersuai</string>
   <string name="morphe_settings_name_custom_item_hint">Masukkan nama</string>
   <string name="morphe_settings_name_empty_warning">Nama tidak boleh kosong</string>
@@ -117,7 +117,7 @@ Untuk menterjemah bahasa baharu atau menambah baik terjemahan sedia ada, layari 
   <string name="morphe_debug_level_entry_debug">Nyahpepijat</string>
   <string name="morphe_debug_level_entry_verbose">Terperinci</string>
   <string name="morphe_debug_toast_on_error_title">Tunjukkan pemberitahuan pada ralat JPatch</string>
-  <string name="morphe_debug_toast_on_error_user_dialog_message">"Menutup pemberitahuan ralat menyembunyikan semua pemberitahuan ralat Morphe.
+  <string name="morphe_debug_toast_on_error_user_dialog_message">"Menutup pemberitahuan ralat menyembunyikan semua pemberitahuan ralat JPatch.
 
 Anda tidak akan diberitahu tentang sebarang peristiwa tidak dijangka"</string>
   <string name="morphe_debug_export_logs_title">Bawa keluar log debug</string>

@@ -28,7 +28,7 @@ Second \"item\" text"</string>
   <!-- String is also duplicated in Reddit import / export preference -->
   <string name="morphe_settings_import">Ngenisa</string>
   <string name="morphe_settings_import_copy">Kopisha</string>
-  <string name="morphe_settings_import_reset">Izilungiselelo zeMorphe zibuyiselwe ekusetshenzisweni kwazo okwokuqala</string>
+  <string name="morphe_settings_import_reset">Izilungiselelo zeJPatch zibuyiselwe ekusetshenzisweni kwazo okwokuqala</string>
   <string name="morphe_settings_import_success">Kungeniswe izilungiselelo ezi- %s</string>
   <string name="morphe_settings_import_failure_parse">Ukungenisa kuhlulekile: %s</string>
   <string name="morphe_settings_navigate_up">Hamba uye phezulu</string>
@@ -54,7 +54,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_name_default_item">Okujwayelekile</string>
   <string name="morphe_settings_name_entry_2">Okwezengezwe</string>
   <string name="morphe_settings_name_entry_3">Ukulungisa</string>
-  <string name="morphe_settings_name_entry_4">Isikhathi sokushintsha</string>
+  <string name="morphe_settings_name_entry_4">JPatch</string>
   <string name="morphe_settings_name_custom_item">Okukhethiwe</string>
   <string name="morphe_settings_name_custom_item_hint">Faka igama</string>
   <string name="morphe_settings_name_empty_warning">Igama alikwazi ukuba lingenalutho</string>
@@ -79,7 +79,7 @@ Ukuze uhumushe izilimi ezintsha noma uthuthukise izihumushi ezikhona, vusela i-m
   <string name="morphe_settings_about_close">Vala</string>
   <string name="morphe_settings_about_prerelease">Inguqulo yokuqala</string>
   <string name="morphe_settings_about_update_available">Ukuvuselelwa okutholakalayo: %s</string>
-  <string name="morphe_settings_about_update_hint">Ukuze uvuselele ama-patches akho, sebenzisa iMorphe ukuze ufake phinda ama-patch kule app</string>
+  <string name="morphe_settings_about_update_hint">Ukuze uvuselele ama-patches akho, sebenzisa iJPatch ukuze ufake phinda ama-patch kule app</string>
   <string name="morphe_settings_about_links_header">Izixhumeli ezisemthethweni</string>
   <string name="morphe_settings_about_links_website">Iwebhusayithi</string>
   <string name="morphe_settings_about_links_donate">Nikela</string>
@@ -117,7 +117,7 @@ Ukuze uhumushe izilimi ezintsha noma uthuthukise izihumushi ezikhona, vusela i-m
   <string name="morphe_debug_level_entry_debug">Ukulungisa amaphutha</string>
   <string name="morphe_debug_level_entry_verbose">Okuningi</string>
   <string name="morphe_debug_toast_on_error_title">Khombisa isaziso se-toast lapho kukhona iphutha le-JPatch</string>
-  <string name="morphe_debug_toast_on_error_user_dialog_message">"Ukucima ama-toast amaphutha kufihla zonke izaziso zamaphutha ze-Morphe.
+  <string name="morphe_debug_toast_on_error_user_dialog_message">"Ukucima ama-toast amaphutha kufihla zonke izaziso zamaphutha ze-JPatch.
 
 Angeke waziswa nganoma yiziphi izigameko ezingalindelekile"</string>
   <string name="morphe_debug_export_logs_title">Thumela ama-debug logs ngaphandle</string>
@@ -202,7 +202,7 @@ Ukuziphatha kunyamalale ekuqaleni kokusesha, ngakho kungenzeka ukuthi kukhona iz
 Ngicela uthuthukise iMicroG ibe ngu-version yakamuva v%2$s"</string>
   <string name="gms_core_dialog_update_text">Vuselela</string>
   <string name="gms_core_dialog_ignore_text">Yigunde</string>
-  <string name="gms_core_dialog_conflict_message">"IMicroG efakwe ayikhuthazwa yiMorphe:
+  <string name="gms_core_dialog_conflict_message">"IMicroG efakwe ayikhuthazwa yiJPatch:
 
 %s
 

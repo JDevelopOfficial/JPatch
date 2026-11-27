@@ -54,7 +54,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_name_default_item">الافتراضي</string>
   <string name="morphe_settings_name_entry_2">الإضافات</string>
   <string name="morphe_settings_name_entry_3">الأدوات</string>
-  <string name="morphe_settings_name_entry_4">Morphing time</string>
+  <string name="morphe_settings_name_entry_4">JPatch</string>
   <string name="morphe_settings_name_custom_item">مخصّص</string>
   <string name="morphe_settings_name_custom_item_hint">أدخل اسم</string>
   <string name="morphe_settings_name_empty_warning">خانة الاسم لايمكن ان تكون فارغه</string>
@@ -117,7 +117,7 @@ Second \"item\" text"</string>
   <string name="morphe_debug_level_entry_debug">Debug</string>
   <string name="morphe_debug_level_entry_verbose">مفصل</string>
   <string name="morphe_debug_toast_on_error_title">عرض ملاحظة عند وجود خطأ في JPatch</string>
-  <string name="morphe_debug_toast_on_error_user_dialog_message">"يؤدي إيقاف تشغيل ملاحظات الأخطاء إلى إخفاء كافة إشعارات أخطاء Morphe.
+  <string name="morphe_debug_toast_on_error_user_dialog_message">"يؤدي إيقاف تشغيل ملاحظات الأخطاء إلى إخفاء كافة إشعارات أخطاء JPatch.
 
 لن يتم إعلامك بأي أخطاء غير متوقعة"</string>
   <string name="morphe_debug_export_logs_title">تصدير سجلات تصحيح الأخطاء</string>

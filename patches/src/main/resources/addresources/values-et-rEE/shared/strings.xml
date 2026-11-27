@@ -54,7 +54,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_name_default_item">Vaikimisi</string>
   <string name="morphe_settings_name_entry_2">Lisad</string>
   <string name="morphe_settings_name_entry_3">Kohandused</string>
-  <string name="morphe_settings_name_entry_4">Morfingu aeg</string>
+  <string name="morphe_settings_name_entry_4">JPatch</string>
   <string name="morphe_settings_name_custom_item">Kohandatud</string>
   <string name="morphe_settings_name_custom_item_hint">Sisestage nimi</string>
   <string name="morphe_settings_name_empty_warning">Nimi ei saa olla tühi</string>

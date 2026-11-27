@@ -54,7 +54,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_name_default_item">Predefinita</string>
   <string name="morphe_settings_name_entry_2">Extra</string>
   <string name="morphe_settings_name_entry_3">Regolazioni</string>
-  <string name="morphe_settings_name_entry_4">Tempo di morphing</string>
+  <string name="morphe_settings_name_entry_4">JPatch</string>
   <string name="morphe_settings_name_custom_item">Personalizzato</string>
   <string name="morphe_settings_name_custom_item_hint">Inserisci un nome</string>
   <string name="morphe_settings_name_empty_warning">Il nome non può essere vuoto</string>
@@ -116,7 +116,7 @@ Per tradurre nuove lingue o migliorare le traduzioni esistenti, visita morphe.so
   <string name="morphe_debug_level_entry_debug">Debug</string>
   <string name="morphe_debug_level_entry_verbose">Dettagliato</string>
   <string name="morphe_debug_toast_on_error_title">Mostra notifica per errore di JPatch</string>
-  <string name="morphe_debug_toast_on_error_user_dialog_message">"Disabilitare i messaggi di errore nasconderà tutte le notifiche di errore di Morphe.
+  <string name="morphe_debug_toast_on_error_user_dialog_message">"Disabilitare i messaggi di errore nasconderà tutte le notifiche di errore di JPatch.
 
 Non sarai notificato di eventi imprevisti"</string>
   <string name="morphe_debug_export_logs_title">Esporta i registri di debug</string>

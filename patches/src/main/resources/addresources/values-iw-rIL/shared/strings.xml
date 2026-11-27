@@ -54,7 +54,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_name_default_item">ברירת מחדל</string>
   <string name="morphe_settings_name_entry_2">תוספות</string>
   <string name="morphe_settings_name_entry_3">התאמות</string>
-  <string name="morphe_settings_name_entry_4">זמן מורפינג</string>
+  <string name="morphe_settings_name_entry_4">JPatch</string>
   <string name="morphe_settings_name_custom_item">מותאם אישית</string>
   <string name="morphe_settings_name_custom_item_hint">הזן שם</string>
   <string name="morphe_settings_name_empty_warning">השם לא יכול להיות ריק</string>
@@ -117,7 +117,7 @@ Second \"item\" text"</string>
   <string name="morphe_debug_level_entry_debug">ניפוי באגים</string>
   <string name="morphe_debug_level_entry_verbose">מפורט</string>
   <string name="morphe_debug_toast_on_error_title">הצג הודעה קופצת בעת שגיאת JPatch</string>
-  <string name="morphe_debug_toast_on_error_user_dialog_message">"השבתת הודעות שגיאה קופצות מסתירה את כל הודעות השגיאה של Morphe.
+  <string name="morphe_debug_toast_on_error_user_dialog_message">"השבתת הודעות שגיאה קופצות מסתירה את כל הודעות השגיאה של JPatch.
 
 לא תקבל הודעה על אירועים בלתי צפויים"</string>
   <string name="morphe_debug_export_logs_title">ייצוא יומני איתור באגים</string>

@@ -54,7 +54,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_name_default_item">Chaguo-msingi</string>
   <string name="morphe_settings_name_entry_2">Ziada</string>
   <string name="morphe_settings_name_entry_3">Marekebisho</string>
-  <string name="morphe_settings_name_entry_4">Muda wa Morphing</string>
+  <string name="morphe_settings_name_entry_4">JPatch</string>
   <string name="morphe_settings_name_custom_item">Kibinafsi</string>
   <string name="morphe_settings_name_custom_item_hint">Ingiza jina</string>
   <string name="morphe_settings_name_empty_warning">Jina haliwezi kuwa tupu</string>
@@ -117,7 +117,7 @@ Ili kutafsiri lugha mpya au kuboresha tafsiri zilizopo, tembelea morphe.software
   <string name="morphe_debug_level_entry_debug">Kutatua kosa</string>
   <string name="morphe_debug_level_entry_verbose">Maelezo ya kina</string>
   <string name="morphe_debug_toast_on_error_title">Onyesha taarifu ya toast wakati wa hitilafu ya JPatch</string>
-  <string name="morphe_debug_toast_on_error_user_dialog_message">"Kuzima toast za makosa huficha arifa zote za makosa za Morphe.
+  <string name="morphe_debug_toast_on_error_user_dialog_message">"Kuzima toast za makosa huficha arifa zote za makosa za JPatch.
 
 Hautataarifiwa kuhusu matukio yoyote yasiyotarajiwa"</string>
   <string name="morphe_debug_export_logs_title">Hamisha logi za debug</string>

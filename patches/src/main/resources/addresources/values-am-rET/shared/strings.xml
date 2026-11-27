@@ -28,7 +28,7 @@ Second \"item\" text"</string>
   <!-- String is also duplicated in Reddit import / export preference -->
   <string name="morphe_settings_import">አስገባ</string>
   <string name="morphe_settings_import_copy">ቅዳ</string>
-  <string name="morphe_settings_import_reset">የMorphe ቅንብሮች ወደ መጀመሪያው ተመልሰዋል</string>
+  <string name="morphe_settings_import_reset">የJPatch ቅንብሮች ወደ መጀመሪያው ተመልሰዋል</string>
   <string name="morphe_settings_import_success">%s ቅንብሮች ወደ ውስጥ ገብተዋል</string>
   <string name="morphe_settings_import_failure_parse">ማስገባት አልተሳካም: %s</string>
   <string name="morphe_settings_navigate_up">ወደ ላይ ተመለስ</string>
@@ -50,23 +50,23 @@ Second \"item\" text"</string>
   <string name="morphe_settings_search_empty_history_title">የፍለጋ ታሪክ ባዶ ነው</string>
   <string name="morphe_settings_search_empty_history_summary">የፍለጋ ታሪክን ለማስቀመጥ፣ የፍለጋ ቃላትን ይጻፉ እና Enterን ይጫኑ</string>
   <string name="morphe_settings_search_history_title">የቅንብሮች ፍለጋ ታሪክን አሳይ</string>
-  <string name="morphe_settings_name_title">የMorphe ቅንብሮች ስም</string>
+  <string name="morphe_settings_name_title">የJPatch ቅንብሮች ስም</string>
   <string name="morphe_settings_name_default_item">መደበኛ</string>
   <string name="morphe_settings_name_entry_2">ተጨማሪዎች</string>
   <string name="morphe_settings_name_entry_3">ማስተካከያዎች</string>
-  <string name="morphe_settings_name_entry_4">የሞርፊንግ ጊዜ</string>
+  <string name="morphe_settings_name_entry_4">JPatch</string>
   <string name="morphe_settings_name_custom_item">ብጁ</string>
   <string name="morphe_settings_name_custom_item_hint">ስም ያስገቡ</string>
   <string name="morphe_settings_name_empty_warning">ስም ባዶ ሊሆን አይችልም</string>
-  <string name="morphe_show_menu_icons_title">የMorphe የቅንብር አዶዎችን አሳይ</string>
+  <string name="morphe_show_menu_icons_title">የJPatch የቅንብር አዶዎችን አሳይ</string>
   <string name="morphe_settings_menu_copy_path">ተቀድቷል: %s</string>
-  <string name="morphe_language_title">የMorphe ቋንቋ</string>
+  <string name="morphe_language_title">የJPatch ቋንቋ</string>
   <string name="morphe_language_user_dialog_message">"ለአንዳንድ ቋንቋዎች ትርጉሞች ላይጎድሉ ወይም ያልተሟሉ ሊሆኑ ይችላሉ።
 
 አዳዲስ ቋንቋዎችን ለመተርጎም ወይም ያሉትን ትርጉሞች ለማሻሻል morphe.software/translate ይጎብኙ"</string>
   <string name="morphe_language_DEFAULT">የመተግበሪያ ቋንቋ</string>
   <string name="morphe_pref_import_export_title">አስገባ / ላክ</string>
-  <string name="morphe_pref_import_export_summary">የMorphe ቅንብሮችን አስገባ / ላክ</string>
+  <string name="morphe_pref_import_export_summary">የJPatch ቅንብሮችን አስገባ / ላክ</string>
   <string name="morphe_settings_import_file">ከፋይል ወደ ውስጥ አስገባ</string>
   <string name="morphe_settings_import_file_success">ቅንብሮች በተሳካ ሁኔታ ወደ ውስጥ ገብተዋል፣ ለመተግበር \'አስቀምጥ\' የሚለውን ይጫኑ</string>
   <string name="morphe_settings_import_file_failed">ቅንብሮችን ወደ ውስጥ ማስገባት አልተቻለም</string>
@@ -79,7 +79,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_about_close">ዝጋ</string>
   <string name="morphe_settings_about_prerelease">ቅድመ-ልቀት</string>
   <string name="morphe_settings_about_update_available">ማዘመኛ ይገኛል: %s</string>
-  <string name="morphe_settings_about_update_hint">ፓቾችዎን ለማዘመን፣ ይህንን መተግበሪያ እንደገና ለመፓች Morpheን ይጠቀሙ</string>
+  <string name="morphe_settings_about_update_hint">ፓቾችዎን ለማዘመን፣ ይህንን መተግበሪያ እንደገና ለመፓች JPatchን ይጠቀሙ</string>
   <string name="morphe_settings_about_links_header">ይፋዊ ሊንኮች</string>
   <string name="morphe_settings_about_links_website">ድረ-ገጽ</string>
   <string name="morphe_settings_about_links_donate">ልገሳ ያድርጉ</string>
@@ -121,7 +121,7 @@ Second \"item\" text"</string>
 
 ማንኛውም ያልተጠበቁ ክስተቶች ሲያጋጥሙ አይነገሩዎትም"</string>
   <string name="morphe_debug_export_logs_title">የዲባግ ሎጎችን ላክ</string>
-  <string name="morphe_debug_export_logs_summary">የMorphe ዲባግ ሎጎችን ወደ ውጭ ላክ</string>
+  <string name="morphe_debug_export_logs_summary">የJPatch ዲባግ ሎጎችን ወደ ውጭ ላክ</string>
   <string name="morphe_debug_export_logs_success">የዲባግ ሎጎች በተሳካ ሁኔታ ወደ ውጭ ተላኩ</string>
   <string name="morphe_debug_export_logs_failed">የዲባግ ሎጎችን ወደ ውጭ ለመላክ አልተቻለም</string>
   <string name="morphe_debug_logs_search_hint">የዲባግ መዝገቦችን ይፈልጉ…</string>

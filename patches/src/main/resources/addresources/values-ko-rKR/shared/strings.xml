@@ -54,7 +54,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_name_default_item">기본값</string>
   <string name="morphe_settings_name_entry_2">Extras</string>
   <string name="morphe_settings_name_entry_3">Tweaks</string>
-  <string name="morphe_settings_name_entry_4">Morphing Time</string>
+  <string name="morphe_settings_name_entry_4">JPatch</string>
   <string name="morphe_settings_name_custom_item">사용자 정의</string>
   <string name="morphe_settings_name_custom_item_hint">이름을 입력하세요</string>
   <string name="morphe_settings_name_empty_warning">이름을 비워 둘 수 없습니다</string>
@@ -79,7 +79,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_about_close">닫기</string>
   <string name="morphe_settings_about_prerelease">Pre-release</string>
   <string name="morphe_settings_about_update_available">업데이트 가능: %s</string>
-  <string name="morphe_settings_about_update_hint">패치를 업데이트하려면 Morphe를 사용하여 이 앱을 다시 패치하세요</string>
+  <string name="morphe_settings_about_update_hint">패치를 업데이트하려면 JPatch를 사용하여 이 앱을 다시 패치하세요</string>
   <string name="morphe_settings_about_links_header">공식 링크</string>
   <string name="morphe_settings_about_links_website">웹사이트</string>
   <string name="morphe_settings_about_links_donate">후원하기</string>
@@ -202,7 +202,7 @@ Second \"item\" text"</string>
 MicroG를 최신 %2$s 버전으로 업데이트하세요"</string>
   <string name="gms_core_dialog_update_text">업데이트</string>
   <string name="gms_core_dialog_ignore_text">무시</string>
-  <string name="gms_core_dialog_conflict_message">"설치된 MicroG는 Morphe가 권장하지 않습니다:
+  <string name="gms_core_dialog_conflict_message">"설치된 MicroG는 JPatch가 권장하지 않습니다:
 
 %s
 

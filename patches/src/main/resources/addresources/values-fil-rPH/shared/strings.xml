@@ -54,7 +54,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_name_default_item">Default</string>
   <string name="morphe_settings_name_entry_2">Mga dagdag</string>
   <string name="morphe_settings_name_entry_3">Mga pagsasaayos</string>
-  <string name="morphe_settings_name_entry_4">Oras ng pag-morph</string>
+  <string name="morphe_settings_name_entry_4">JPatch</string>
   <string name="morphe_settings_name_custom_item">Pasadya</string>
   <string name="morphe_settings_name_custom_item_hint">Maglagay ng pangalan</string>
   <string name="morphe_settings_name_empty_warning">Hindi maaaring walang laman ang pangalan</string>

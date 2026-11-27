@@ -105,7 +105,7 @@ Ukuze ushintshe i-icon yonke indawo, patch futhi ushintshe i-option ye-patch eth
   <string name="morphe_custom_branding_notification_icon_entry_1">Fanisa i-icon yohlelo</string>
   <string name="morphe_custom_branding_notification_icon_entry_3">JPatch play</string>
   <!-- misc.dns.checkWatchHistoryDomainNameResolutionPatch -->
-  <string name="morphe_check_watch_history_domain_name_dialog_title">Isaziso seMorphe</string>
+  <string name="morphe_check_watch_history_domain_name_dialog_title">Isaziso seJPatch</string>
   <string name="morphe_check_watch_history_domain_name_dialog_message">Umlando wakho wokubuka awugcinwa.&lt;br&gt;&lt;br&gt;Lokhu kudalwa kakhulu yi-DNS ad blocker noma i-network proxy.&lt;br&gt;&lt;br&gt;Ukuze ukulungise lokhu, faka i-&lt;b&gt;s.youtube.com&lt;/b&gt; ohwelwini lwezinto ezivumelekile noma ucishe zonke izivimbi ze-DNS nama-proxies</string>
   <string name="morphe_check_watch_history_domain_name_dialog_ignore">Ungakukhombisi futhi</string>
   <!-- misc.spoof.spoofVideoStreamsPatch -->
@@ -167,7 +167,7 @@ Ukuze ungene, cindezela uqhubeke ngezansi"</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_success_dialog_title">Ungene ngempumelelo</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_success_dialog_message">"Ukuqinisekisa kugcinwe
 
-• Izilungiselelo zakho zeMorphe ngeke zingenise/zikhiphe ukuqinisekisa kwe-Android VR
+• Izilungiselelo zakho zeJPatch ngeke zingenise/zikhiphe ukuqinisekisa kwe-Android VR
 • Uma lolu hlelo lungasetshenziswa iminyaka eyi-6, i-Google izosusa lokuqinisekisa
 • Kuzodingeka ungene futhi uma ushintsha ipasiwedi lakho loku-Google noma ususa leli kifu ezilungiselelweni zakho ze-Google"</string>
   <string name="morphe_spoof_video_streams_sign_in_mweb_about_title">Ukungena kuwebhu</string>

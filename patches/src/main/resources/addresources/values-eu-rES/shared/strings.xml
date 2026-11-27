@@ -54,7 +54,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_name_default_item">Lehenetsia</string>
   <string name="morphe_settings_name_entry_2">Osagarriak</string>
   <string name="morphe_settings_name_entry_3">Doiketak</string>
-  <string name="morphe_settings_name_entry_4">Morphing denbora</string>
+  <string name="morphe_settings_name_entry_4">JPatch</string>
   <string name="morphe_settings_name_custom_item">Pertsonalizatua</string>
   <string name="morphe_settings_name_custom_item_hint">Sartu izen bat</string>
   <string name="morphe_settings_name_empty_warning">Izenak ezin du hutsik egon</string>

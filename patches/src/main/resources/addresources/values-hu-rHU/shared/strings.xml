@@ -54,7 +54,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_name_default_item">Alapértelmezett</string>
   <string name="morphe_settings_name_entry_2">Extrák</string>
   <string name="morphe_settings_name_entry_3">Finomhangolás</string>
-  <string name="morphe_settings_name_entry_4">Morphing idő</string>
+  <string name="morphe_settings_name_entry_4">JPatch</string>
   <string name="morphe_settings_name_custom_item">Egyedi</string>
   <string name="morphe_settings_name_custom_item_hint">Adjon meg egy nevet</string>
   <string name="morphe_settings_name_empty_warning">A név nem lehet üres</string>

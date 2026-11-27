@@ -54,7 +54,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_name_default_item">Әдепкі</string>
   <string name="morphe_settings_name_entry_2">Қосымша</string>
   <string name="morphe_settings_name_entry_3">Түзетулер</string>
-  <string name="morphe_settings_name_entry_4">Морфинг уақыты</string>
+  <string name="morphe_settings_name_entry_4">JPatch</string>
   <string name="morphe_settings_name_custom_item">Жеке</string>
   <string name="morphe_settings_name_custom_item_hint">Атауды енгізіңіз</string>
   <string name="morphe_settings_name_empty_warning">Аты бос болмауы керек</string>

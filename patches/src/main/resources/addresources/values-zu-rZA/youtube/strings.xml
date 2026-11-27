@@ -18,7 +18,7 @@ Second \"item\" text"</string>
 <resources>
   <!-- misc.settings.settingsPatch -->
   <!-- In languages where "About" is ambiguous, translate this as "About Morphe" (i.e., About this app). -->
-  <string name="morphe_settings_screen_00_about_title">Mayelana neMorphe</string>
+  <string name="morphe_settings_screen_00_about_title">Mayelana neJPatch</string>
   <string name="morphe_settings_screen_01_ads_title">Izikhangiso</string>
   <string name="morphe_settings_screen_03_feed_title">I-Feed</string>
   <string name="morphe_settings_screen_04_general_title">Okujwayelekile</string>
@@ -670,9 +670,9 @@ Ukuze ubonise imenyu ye-'Audio Track', shintsha 'Spoof video streams' kube yikla
   <string name="morphe_post_translate_same_language">Isithumelo sesele kululimi lokuhumusha</string>
   <!-- interaction.onthego.onTheGoPatch -->
   <!-- 'On-the-go' should be translated using the same localized wording YouTube displays for the menu item. -->
-  <string name="morphe_on_the_go_title">Vula iMorphe endle</string>
+  <string name="morphe_on_the_go_title">Vula iJPatch endle</string>
   <!-- 'On-the-go' should be translated using the same localized wording YouTube displays for the menu item. -->
-  <string name="morphe_on_the_go_summary">I-Player flyout \'endle\' ivula izilawuli ze-player zikaMorphe ezikhashethiwe</string>
+  <string name="morphe_on_the_go_summary">I-Player flyout \'endle\' ivula izilawuli ze-player zikaJPatch ezikhashethiwe</string>
   <!-- 'On-the-go' should be translated using the same localized wording YouTube displays for the menu item. -->
   <string name="morphe_on_the_go_panel_title">Endle</string>
   <string name="morphe_on_the_go_audio_mode">Shintshela emodini yomsindo</string>
@@ -909,7 +909,7 @@ Ulwazi: Kungase kungasebenzi kuma-live streams"</string>
   <string name="morphe_save_to_watch_later_flyout_button_summary">Kuvumela ukonga ividiyo ebukwayo njengamanje ku-\'Buka kamuva\' kusuka ku-flyout yezilungiselelo ze-vidiyo</string>
   <string name="morphe_save_to_watch_later_redirect_playlist_id_title">Dlulisela uBuka kamuva ku-playlist</string>
   <string name="morphe_save_to_watch_later_redirect_playlist_id_summary">Buka kamuva</string>
-  <string name="morphe_queue_flyout_title">Yengeza ohlwini lweMorphe</string>
+  <string name="morphe_queue_flyout_title">Yengeza ohlwini lweJPatch</string>
   <string name="morphe_queue_restore_title">Gcina uhlu lokulinda phakathi kwezikhathi zokusetshenziswa</string>
   <string name="morphe_queue_restore_summary">Uhlu lokulinda lugcinwa ngemva kokuqala kabusha uhlelo lokusebenza</string>
   <string name="morphe_swap_save_and_queue_actions_title">Shintshisa izenzo ze-Save ne-Queue</string>
@@ -954,7 +954,7 @@ Ulwazi: Kungase kungasebenzi kuma-live streams"</string>
   <string name="morphe_queue_manager_fetch_succeeded_create">Ohlelo lwadalwe</string>
   <string name="morphe_queue_manager_fetch_succeeded_remove">Kususwe ohlwini</string>
   <string name="morphe_queue_manager_fetch_succeeded_save">Ohlelo lugcinwe ku-%s</string>
-  <string name="morphe_queue_manager_playlist_title">I-Queue yeMorphe</string>
+  <string name="morphe_queue_manager_playlist_title">I-Queue yeJPatch</string>
   <string name="morphe_queue_manager_add_to_queue">Yengeza ohlwini</string>
   <string name="morphe_queue_manager_add_to_queue_and_open_queue">Yengeza ohlelweni uvule</string>
   <string name="morphe_queue_manager_add_to_queue_and_play_video">Yengeza ohlelweni udlale</string>

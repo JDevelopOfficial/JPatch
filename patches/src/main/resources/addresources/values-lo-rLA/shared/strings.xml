@@ -54,7 +54,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_name_default_item">ຄ່າເລີ່ມຕົ້ນ</string>
   <string name="morphe_settings_name_entry_2">ສ່ວນເສີມ</string>
   <string name="morphe_settings_name_entry_3">ການປັບແຕ່ງ</string>
-  <string name="morphe_settings_name_entry_4">ເວລາໃນການ Morphing</string>
+  <string name="morphe_settings_name_entry_4">JPatch</string>
   <string name="morphe_settings_name_custom_item">ກຳນົດເອງ</string>
   <string name="morphe_settings_name_custom_item_hint">ປ້ອນຊື່</string>
   <string name="morphe_settings_name_empty_warning">ຊື່ບໍ່ສາມາດປ່ອຍວ່າງໄດ້</string>
@@ -117,7 +117,7 @@ Second \"item\" text"</string>
   <string name="morphe_debug_level_entry_debug">ດີບັກ</string>
   <string name="morphe_debug_level_entry_verbose">ລະອຽດ</string>
   <string name="morphe_debug_toast_on_error_title">ສະແດງການແຈ້ງເຕືອນແບບ popup ເມື່ອເກີດຂໍ້ຜິດພາດໃນ JPatch</string>
-  <string name="morphe_debug_toast_on_error_user_dialog_message">"ການປິດການແຈ້ງເຕືອນຂໍ້ຜິດພາດແບບ toast ຈະເຊື່ອງທຸກການແຈ້ງເຕືອນຂໍ້ຜິດພາດຂອງ Morphe.
+  <string name="morphe_debug_toast_on_error_user_dialog_message">"ການປິດການແຈ້ງເຕືອນຂໍ້ຜິດພາດແບບ toast ຈະເຊື່ອງທຸກການແຈ້ງເຕືອນຂໍ້ຜິດພາດຂອງ JPatch.
 
 ທ່ານຈະບໍ່ໄດ້ຮັບການແຈ້ງເຕືອນກ່ຽວກັບເຫດການທີ່ບໍ່ຄາດຄິດໃດໆ"</string>
   <string name="morphe_debug_export_logs_title">ສົ່ງອອກບັນທຶກການກວດສອບຂໍ້ຜິດພາດ</string>

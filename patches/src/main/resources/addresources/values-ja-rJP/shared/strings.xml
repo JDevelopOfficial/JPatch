@@ -54,7 +54,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_name_default_item">デフォルト</string>
   <string name="morphe_settings_name_entry_2">追加設定</string>
   <string name="morphe_settings_name_entry_3">調整</string>
-  <string name="morphe_settings_name_entry_4">変身タイム</string>
+  <string name="morphe_settings_name_entry_4">JPatch</string>
   <string name="morphe_settings_name_custom_item">カスタム</string>
   <string name="morphe_settings_name_custom_item_hint">表示名を入力してください</string>
   <string name="morphe_settings_name_empty_warning">表示名は空欄にはできません</string>

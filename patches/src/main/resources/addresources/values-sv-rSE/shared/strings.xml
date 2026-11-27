@@ -54,7 +54,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_name_default_item">Standard</string>
   <string name="morphe_settings_name_entry_2">Extra</string>
   <string name="morphe_settings_name_entry_3">Finjusteringar</string>
-  <string name="morphe_settings_name_entry_4">Morphningstid</string>
+  <string name="morphe_settings_name_entry_4">JPatch</string>
   <string name="morphe_settings_name_custom_item">Eget</string>
   <string name="morphe_settings_name_custom_item_hint">Ange ett namn</string>
   <string name="morphe_settings_name_empty_warning">Namnet får inte vara tomt</string>
