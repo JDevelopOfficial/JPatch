@@ -5,10 +5,10 @@ made from [Tabler Icons](https://github.com/tabler/tabler-icons/tree/0239805680a
 
 | File                                 | Patch option                                    |
 |--------------------------------------|-------------------------------------------------|
-| `morphe-player-icons-tabler.zip`     | Player icon style, vector drawables             |
-| `morphe-player-icons-tabler-png.zip` | Player icon style, the same icons as PNG images |
-| `morphe-shorts-icons-tabler.zip`     | Shorts icon style, vector drawables             |
-| `morphe-shorts-icons-tabler-png.zip` | Shorts icon style, the same icons as PNG images |
+| `jpatch-player-icons-tabler.zip`     | Player icon style, vector drawables             |
+| `jpatch-player-icons-tabler-png.zip` | Player icon style, the same icons as PNG images |
+| `jpatch-shorts-icons-tabler.zip`     | Shorts icon style, vector drawables             |
+| `jpatch-shorts-icons-tabler-png.zip` | Shorts icon style, the same icons as PNG images |
 
 ## Using a pack
 
