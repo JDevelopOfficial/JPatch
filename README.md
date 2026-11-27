@@ -15,6 +15,14 @@ JPatch is an independent patch bundle based on
 Import the JPatch `.mpp` as a local source in a compatible patch manager, then
 select a compatible stock APK and the patches you want to apply.
 
+## Upstream Updates
+
+JPatch retains the original upstream patches alongside its additional custom features, with independent JPatch branding.
+
+Automatic upstream synchronisation is currently being developed to incorporate new patches, improvements and bug fixes while preserving JPatch's custom functionality.
+
+Updates are validated before publication to minimise compatibility issues.
+
 ## Development
 
 `main` is the production branch. Create a separate feature branch for each
