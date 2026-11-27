@@ -66,7 +66,7 @@ jobs:
           {
             echo "ready=true"
             echo "tree=$(git rev-parse 'HEAD^{tree}')"
-            echo "version=${RELEASE_VERSION:-3.0.0}"
+            echo "version=${RELEASE_VERSION:-3.0.4}"
           } >> "$GITHUB_OUTPUT"
       - uses: actions/setup-java@v6
         if: steps.candidate.outputs.ready == 'true'
@@ -82,7 +82,7 @@ jobs:
         run: |
           set -euo pipefail
           python3 .github/jpatch/check_branding.py
-          ./gradlew :patches:generatePatchesList "-Pversion=$VERSION" "-Pgpr.user=$PACKAGE_USER" --no-daemon
+          ./gradlew :patches:test :patches:check :patches:generatePatchesList "-Pversion=$VERSION" "-Pgpr.user=$PACKAGE_USER" --no-daemon
           ./gradlew :patches:buildAndroid "-Pversion=$VERSION" "-PpatchesSource=https://github.com/$GITHUB_REPOSITORY" "-Pgpr.user=$PACKAGE_USER" --no-daemon
           mkdir -p release
           cp patches-list.json LICENSE NOTICE release/
