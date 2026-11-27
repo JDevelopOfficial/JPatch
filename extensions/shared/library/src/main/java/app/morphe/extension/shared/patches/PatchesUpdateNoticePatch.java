@@ -78,11 +78,11 @@ public final class PatchesUpdateNoticePatch {
      * The main branch changelog lists the stable releases, the dev branch changelog also the dev releases.
      */
     private static final String STABLE_CHANGELOG_URL =
-            "https://raw.githubusercontent.com/MorpheApp/morphe-patches/main/CHANGELOG.md";
+            "https://raw.githubusercontent.com/JDevelopOfficial/jpatch/main/JPATCH-CHANGELOG.md";
     private static final String DEV_CHANGELOG_URL =
-            "https://raw.githubusercontent.com/MorpheApp/morphe-patches/dev/CHANGELOG.md";
+            "https://raw.githubusercontent.com/JDevelopOfficial/jpatch/main/JPATCH-CHANGELOG.md";
     private static final String MANAGER_PACKAGE = "app.morphe.manager";
-    private static final String WEBSITE_URL = "https://morphe.software";
+    private static final String WEBSITE_URL = "https://github.com/JDevelopOfficial/jpatch/releases";
 
     private static final int CONNECT_TIMEOUT_MS = 5000;
     private static final int READ_TIMEOUT_MS = 10000;
@@ -492,7 +492,7 @@ public final class PatchesUpdateNoticePatch {
                 return;
             }
         } catch (Exception ex) {
-            Logger.printInfo(() -> "Could not open Morphe Manager", ex);
+            Logger.printInfo(() -> "Could not open patch manager", ex);
         }
 
         Utils.openLink(WEBSITE_URL);
@@ -505,7 +505,7 @@ public final class PatchesUpdateNoticePatch {
      *         so a stable release is newer than its dev releases.
      */
     @Nullable
-    static int[] parseVersion(String version) {
+    public static int[] parseVersion(String version) {
         Matcher matcher = VERSION.matcher(version);
         if (!matcher.matches()) return null;
 
@@ -519,7 +519,7 @@ public final class PatchesUpdateNoticePatch {
         };
     }
 
-    static int compareVersions(int[] a, int[] b) {
+    public static int compareVersions(int[] a, int[] b) {
         for (int i = 0, length = a.length; i < length; i++) {
             if (a[i] != b[i]) return Integer.compare(a[i], b[i]);
         }

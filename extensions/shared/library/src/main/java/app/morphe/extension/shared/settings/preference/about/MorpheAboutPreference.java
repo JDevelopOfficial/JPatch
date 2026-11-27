@@ -156,7 +156,11 @@ public class MorpheAboutPreference extends Preference {
 
         // Nothing stands here while the latest version is unknown: that is not the same as up to date.
         if (currentVersion != null) {
-            if (appPatchesVersion.equalsIgnoreCase(currentVersion)) {
+            int[] installed = app.morphe.extension.shared.patches.PatchesUpdateNoticePatch.parseVersion(appPatchesVersion);
+            int[] latest = app.morphe.extension.shared.patches.PatchesUpdateNoticePatch.parseVersion(currentVersion);
+            if (installed == null || latest == null) {
+                // Unknown version format: do not claim an update is available.
+            } else if (app.morphe.extension.shared.patches.PatchesUpdateNoticePatch.compareVersions(installed, latest) >= 0) {
                 html.append("<div class=\"version-status\">")
                         .append(getString("morphe_settings_about_links_dev_header_up_to_date"))
                         .append("</div>");
@@ -202,7 +206,7 @@ public class MorpheAboutPreference extends Preference {
             Context context = pref.getContext();
 
             // Show a progress spinner if the social links are not fetched yet.
-            if (Utils.isNetworkConnected() && !AboutRoutes.hasFetchedLinks() && !AboutRoutes.hasFetchedPatchersVersion()) {
+            if (Utils.isNetworkConnected() && !AboutRoutes.hasFetchedPatchersVersion()) {
                 // Show a progress spinner, but only if the api fetch takes more than a half a second.
                 final long delayToShowProgressSpinner = 500;
                 ProgressDialog progress = new ProgressDialog(getContext());

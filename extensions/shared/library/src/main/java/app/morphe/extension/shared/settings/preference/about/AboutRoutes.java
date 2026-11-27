@@ -21,7 +21,8 @@ class AboutRoutes {
      * Links to use if fetch links api call fails.
      */
     private static final List<MorpheAboutPreference.WebLink> NO_CONNECTION_STATIC_LINKS = List.of(
-            new MorpheAboutPreference.WebLink("GitHub", "https://github.com/JDevelopOfficial/jpatch")
+            new MorpheAboutPreference.WebLink("GitHub", "https://github.com/JDevelopOfficial/JPatch"),
+            new MorpheAboutPreference.WebLink("JPatch maintainer - JDevelopOfficial", "https://github.com/JDevelopOfficial")
     );
 
     private static final String API_URL = "https://api.morphe.software/v2";
@@ -47,7 +48,7 @@ class AboutRoutes {
     @Nullable
     static String getLatestPatchesVersion() {
         String version = latestPatchesVersion;
-        if (version != null) return version;
+        if (hasFetchedPatchersVersion()) return version;
 
         if (!Utils.isNetworkConnected()) return null;
 
