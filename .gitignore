@@ -44,3 +44,9 @@ node_modules/
 .kotlin/
 *.mpp
 *.idsig
+.local-tools/
+__pycache__/
+.env
+.env.*
+*.pem
+*.p12

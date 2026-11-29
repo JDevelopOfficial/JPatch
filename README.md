@@ -19,7 +19,7 @@ select a compatible stock APK and the patches you want to apply.
 
 JPatch retains the original upstream patches alongside its additional custom features, with independent JPatch branding.
 
-Automatic upstream synchronisation is currently being developed to incorporate new patches, improvements and bug fixes while preserving JPatch's custom functionality.
+The update workflow checks stable Morphe release tags and increments JPatch's patch version after a successful import. See the [development and release guide](docs/development.md) for validation and publication settings.
 
 Updates are validated before publication to minimise compatibility issues.
 

@@ -6,12 +6,12 @@ on:
     branches: [main]
   workflow_dispatch:
     inputs:
-      version:
-        description: JPatch release version (required when publishing)
-        type: string
-        default: ''
-      publish:
-        description: Publish the validated main build
+      update:
+        description: Check and validate the latest stable upstream release
+        type: boolean
+        default: true
+      retry_release:
+        description: Revalidate and retry publishing the current main version after a failed release
         type: boolean
         default: false
   schedule:
@@ -20,131 +20,121 @@ on:
 permissions:
   contents: read
 
+# A single release lane also covers manual runs and retries. Never cancel a writer.
 concurrency:
-  group: jpatch-${{ github.ref }}
+  group: jpatch-release-${{ github.repository }}-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
-  build:
-    if: github.repository != 'MorpheApp/morphe-patches' && (github.event_name == 'pull_request' || github.ref == 'refs/heads/main')
+  validate:
+    if: github.repository == 'JDevelopOfficial/JPatch'
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 60
     permissions:
       contents: read
       packages: read
     outputs:
-      ready: ${{ steps.candidate.outputs.ready }}
-      upstream: ${{ steps.candidate.outputs.upstream }}
-      tree: ${{ steps.candidate.outputs.tree }}
+      candidate: ${{ steps.candidate.outputs.commit }}
       version: ${{ steps.candidate.outputs.version }}
+      ready: ${{ steps.candidate.outputs.ready }}
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
           persist-credentials: false
-      - name: Prepare the validation candidate
+      - name: Test automation
+        run: python3 -m unittest discover -s .github/jpatch/tests -v
+      - name: Detect stable upstream
+        id: upstream
+        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.update)
+        run: bash .github/jpatch/detect-upstream.sh
+      - name: Prepare one release candidate
         id: candidate
         env:
-          RELEASE_VERSION: ${{ inputs.version }}
-          PUBLISH: ${{ inputs.publish }}
+          AVAILABLE: ${{ steps.upstream.outputs.available }}
+          UPSTREAM_COMMIT: ${{ steps.upstream.outputs.upstream }}
+          UPSTREAM_TAG: ${{ steps.upstream.outputs.upstream_tag }}
+          RETRY_RELEASE: ${{ inputs.retry_release }}
         run: |
           set -euo pipefail
-          if [[ "$GITHUB_EVENT_NAME" == schedule ]]; then
-            git fetch --no-tags https://github.com/MorpheApp/morphe-patches.git refs/heads/main
-            upstream="$(git rev-parse 'FETCH_HEAD^{commit}')"
-            if [[ "$upstream" == "$(cat .github/jpatch/upstream-revision)" ]]; then
-              echo "ready=false" >> "$GITHUB_OUTPUT"
-              exit 0
-            fi
-            bash .github/jpatch/import-upstream.sh "$upstream"
-            echo "upstream=$upstream" >> "$GITHUB_OUTPUT"
+          if [[ "$AVAILABLE" == true ]]; then
+            bash .github/jpatch/import-upstream.sh "$UPSTREAM_COMMIT" "$UPSTREAM_TAG"
           fi
-          if [[ "$PUBLISH" == true ]]; then
-            [[ "$RELEASE_VERSION" =~ ^[0-9]+[.][0-9]+[.][0-9]+$ ]]
-            python3 .github/jpatch/check_branding.py --history
-          fi
+          version="$(cat .github/jpatch/version)"
+          [[ "$version" =~ ^[0-9]+[.][0-9]+[.][0-9]+$ ]]
+          grep -Fqx "version = $version" gradle.properties
           {
-            echo "ready=true"
-            echo "tree=$(git rev-parse 'HEAD^{tree}')"
-            echo "version=${RELEASE_VERSION:-3.0.4}"
+            echo "commit=$(git rev-parse HEAD)"
+            echo "version=$version"
+            if [[ "$AVAILABLE" == true || "$RETRY_RELEASE" == true ]]; then echo 'ready=true'; else echo 'ready=false'; fi
           } >> "$GITHUB_OUTPUT"
-      - uses: actions/setup-java@v6
-        if: steps.candidate.outputs.ready == 'true'
+      - uses: actions/setup-java@77dd5b2ce225ea11469928ac317850245a74ae78 # v6.2.0
+        if: steps.upstream.outputs.available != 'false' || inputs.retry_release
         with:
           distribution: temurin
-          java-version: '21'
-      - name: Test patches and build the bundle
-        if: steps.candidate.outputs.ready == 'true'
+          java-version: |
+            17
+            21
+      - name: Check branding, test, compile and validate Android DEX
+        if: steps.upstream.outputs.available != 'false' || inputs.retry_release
         env:
           GITHUB_TOKEN: ${{ github.event_name != 'pull_request' && secrets.UPSTREAM_PACKAGES_TOKEN || github.token }}
           PACKAGE_USER: ${{ github.event_name != 'pull_request' && vars.UPSTREAM_PACKAGES_USER || github.actor }}
           VERSION: ${{ steps.candidate.outputs.version }}
         run: |
           set -euo pipefail
+          test -n "$GITHUB_TOKEN" || { echo 'Registry authentication is missing'; exit 1; }
           python3 .github/jpatch/check_branding.py
-          ./gradlew :patches:test :patches:check :patches:generatePatchesList "-Pversion=$VERSION" "-Pgpr.user=$PACKAGE_USER" --no-daemon
-          ./gradlew :patches:buildAndroid "-Pversion=$VERSION" "-PpatchesSource=https://github.com/$GITHUB_REPOSITORY" "-Pgpr.user=$PACKAGE_USER" --no-daemon
-          mkdir -p release
+          bash ./gradlew :patches:test :patches:check :patches:generatePatchesList "-Pversion=$VERSION" "-Pgpr.user=$PACKAGE_USER" --no-daemon
+          bash ./gradlew :patches:buildAndroid "-Pversion=$VERSION" "-PpatchesSource=https://github.com/$GITHUB_REPOSITORY" "-Pgpr.user=$PACKAGE_USER" --no-daemon
+          mkdir release
           cp patches-list.json LICENSE NOTICE release/
           cp "patches/build/libs/patches-$VERSION.mpp" "release/jpatch-$VERSION.mpp"
           python3 .github/jpatch/release_metadata.py "release/jpatch-$VERSION.mpp" "$VERSION" "$GITHUB_REPOSITORY" "v$VERSION"
-      - uses: actions/upload-artifact@v7
-        if: steps.candidate.outputs.ready == 'true' && github.event_name == 'workflow_dispatch' && inputs.publish && vars.JPATCH_PUBLISH == 'true' && vars.JPATCH_PUBLICATION_APPROVED == 'true'
+          python3 .github/jpatch/validate_dex.py "release/jpatch-$VERSION.mpp" --sdk "$ANDROID_HOME"
+          python3 .github/jpatch/release_notes.py "$VERSION" > release/CHANGELOG.md
+      - name: Audit publication candidate
+        if: steps.candidate.outputs.ready == 'true' && vars.JPATCH_SYNC == 'true' && vars.JPATCH_PUBLISH == 'true' && vars.JPATCH_PUBLICATION_APPROVED == 'true' && github.ref == 'refs/heads/main'
+        run: |
+          python3 .github/jpatch/check_branding.py --history
+          python3 .github/jpatch/audit_publication.py --history
+          git diff --quiet -- . ':!patches-list.json'
+          if [[ "$(git rev-parse HEAD)" != "$GITHUB_SHA" ]]; then
+            git bundle create candidate.bundle "$GITHUB_SHA..HEAD"
+          else
+            git bundle create candidate.bundle HEAD
+          fi
+          sha256sum release/* > release/SHA256SUMS
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        if: steps.candidate.outputs.ready == 'true' && vars.JPATCH_SYNC == 'true' && vars.JPATCH_PUBLISH == 'true' && vars.JPATCH_PUBLICATION_APPROVED == 'true' && github.ref == 'refs/heads/main'
         with:
-          name: jpatch-release
+          name: validated-release-${{ github.run_id }}
           path: |
-            release/*.mpp
-            release/patches-bundle.json
-            release/patches-list.json
-            release/LICENSE
-            release/NOTICE
+            candidate.bundle
+            release/
           if-no-files-found: error
+          retention-days: 7
 
-  sync-main:
-    needs: build
-    if: github.event_name == 'schedule' && needs.build.outputs.upstream != '' && vars.JPATCH_SYNC == 'true' && vars.JPATCH_PUBLICATION_APPROVED == 'true'
+  release:
+    needs: validate
+    if: needs.validate.outputs.ready == 'true' && github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && vars.JPATCH_SYNC == 'true' && vars.JPATCH_PUBLISH == 'true' && vars.JPATCH_PUBLICATION_APPROVED == 'true'
     runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: jpatch-release
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
-      - name: Apply the verified upstream import to main
-        env:
-          UPSTREAM_COMMIT: ${{ needs.build.outputs.upstream }}
-          TESTED_TREE: ${{ needs.build.outputs.tree }}
-        run: |
-          set -euo pipefail
-          [[ "$UPSTREAM_COMMIT" =~ ^[0-9a-f]{40}$ && "$TESTED_TREE" =~ ^[0-9a-f]{40}$ ]]
-          test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$GITHUB_SHA"
-          git fetch --no-tags https://github.com/MorpheApp/morphe-patches.git refs/heads/main
-          git merge-base --is-ancestor "$UPSTREAM_COMMIT" FETCH_HEAD
-          python3 .github/jpatch/check_branding.py --history
-          bash .github/jpatch/import-upstream.sh "$UPSTREAM_COMMIT"
-          test "$(git rev-parse 'HEAD^{tree}')" = "$TESTED_TREE"
-          git push origin HEAD:refs/heads/main
-
-  publish:
-    needs: build
-    if: github.event_name == 'workflow_dispatch' && inputs.publish && needs.build.outputs.ready == 'true' && vars.JPATCH_PUBLISH == 'true' && vars.JPATCH_PUBLICATION_APPROVED == 'true'
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
-    steps:
-      - uses: actions/download-artifact@v8
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
         with:
-          name: jpatch-release
-          path: release
-      - name: Publish the validated main commit
+          name: validated-release-${{ github.run_id }}
+          path: validated
+      - name: Publish exactly the validated commit and artifacts
         env:
           GH_TOKEN: ${{ github.token }}
-          VERSION: ${{ needs.build.outputs.version }}
-        run: |
-          set -euo pipefail
-          [[ "$VERSION" =~ ^[0-9]+[.][0-9]+[.][0-9]+$ ]]
-          test "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)" = "$GITHUB_SHA"
-          tag="v$VERSION"
-          gh release create "$tag" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --draft --title "JPatch $VERSION (unofficial)" --notes "Source commit: $GITHUB_SHA"
-          gh release upload "$tag" --repo "$GITHUB_REPOSITORY" "release/jpatch-$VERSION.mpp" release/patches-bundle.json release/patches-list.json release/LICENSE release/NOTICE
-          gh release edit "$tag" --repo "$GITHUB_REPOSITORY" --draft=false --latest
+          VERSION: ${{ needs.validate.outputs.version }}
+          CANDIDATE: ${{ needs.validate.outputs.candidate }}
+        run: bash .github/jpatch/publish.sh

@@ -1,0 +1,105 @@
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import tempfile
+import unittest
+import zipfile
+
+SCRIPTS = Path(__file__).resolve().parents[1]
+
+
+class UpdateTests(unittest.TestCase):
+    def setUp(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.repo = Path(temp.name)
+        self.git("init", "-q", "-b", "upstream")
+        self.git("config", "user.name", "Test")
+        self.git("config", "user.email", "test@example.invalid")
+        self.write("extensions/music/patch", "base")
+        self.write(".github/workflows/test.yml", "upstream")
+        self.commit("base")
+        self.base = self.git("rev-parse", "HEAD")
+        self.git("update-ref", "refs/upstream/tags/v2.4.0", self.base)
+        self.git("switch", "-c", "fork")
+        self.write(".github/workflows/test.yml", "fork")
+        self.write(".github/jpatch/upstream-revision", self.base)
+        self.write(".github/jpatch/version", "3.0.4")
+        self.write("gradle.properties", "version = 3.0.4")
+        self.write("JPATCH-CHANGELOG.md", "# JPatch Changelog")
+        self.write("custom-feature", "fork feature")
+        for name in ["check_branding.py", "retired-branding-blobs.txt"]:
+            shutil.copyfile(SCRIPTS / name, self.repo / ".github/jpatch" / name)
+        self.commit("fork")
+
+    def git(self, *args):
+        return subprocess.check_output(["git", *args], cwd=self.repo, text=True,
+                                       stderr=subprocess.PIPE).strip()
+
+    def write(self, name, value):
+        path = self.repo / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(value + "\n")
+
+    def commit(self, message):
+        self.git("add", ".")
+        self.git("commit", "-qm", message)
+
+    def script(self, script, *args):
+        env = os.environ.copy()
+        env.pop("GITHUB_OUTPUT", None)
+        return subprocess.run([sys.executable, str(SCRIPTS / script), *args],
+                              cwd=self.repo, capture_output=True, text=True, env=env)
+
+    def update(self):
+        self.git("switch", "upstream")
+        self.write(".github/workflows/test.yml", "replacement")
+        self.write("extensions/music/patch", "new")
+        self.write("CHANGELOG.md", "* **YouTube Music - Test patch:** Updated a music setting.")
+        self.commit("update")
+        target = self.git("rev-parse", "HEAD")
+        self.git("update-ref", "refs/upstream/tags/v2.5.0", target)
+        self.git("switch", "fork")
+        return target
+
+    def test_no_update(self):
+        target = self.update()
+        self.git("update-ref", "-d", "refs/upstream/tags/v2.5.0")
+        self.git("update-ref", "refs/upstream/tags/v3.0.0-beta", target)
+        self.assertIn("available=false", self.script("upstream.py", "detect", "--no-fetch").stdout)
+
+    def test_import(self):
+        target = self.update()
+        self.assertIn("available=true", self.script("upstream.py", "detect", "--no-fetch").stdout)
+        result = self.script("upstream.py", "import", target, "v2.5.0")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        for path, expected in [(".github/jpatch/version", "3.0.5"), ("custom-feature", "fork feature"),
+                               (".github/workflows/test.yml", "fork"), ("extensions/music/patch", "new")]:
+            self.assertEqual((self.repo / path).read_text().strip(), expected)
+        self.assertIn("YouTube Music - Test patch:** Updated a music setting.", (self.repo / "JPATCH-CHANGELOG.md").read_text())
+        self.assertIn("available=false", self.script("upstream.py", "detect", "--no-fetch").stdout)
+
+    def test_conflict_recovery(self):
+        target = self.update()
+        self.write("extensions/music/patch", "fork change")
+        self.commit("customize")
+        before = self.git("rev-parse", "HEAD")
+        self.assertNotEqual(self.script("upstream.py", "import", target, "v2.5.0").returncode, 0)
+        self.assertEqual(self.git("rev-parse", "HEAD"), before)
+        self.assertEqual(self.git("status", "--porcelain"), "")
+        self.assertEqual(self.git("worktree", "list", "--porcelain").count("worktree "), 1)
+
+    def test_malformed_bundle(self):
+        bundle = self.repo / "test.mpp"
+        with zipfile.ZipFile(bundle, "w") as archive:
+            archive.writestr("META-INF/MANIFEST.MF", "Name: JPatch\nVersion: 3.0.4\n")
+        result = self.script("release_metadata.py", str(bundle), "3.0.4", "test/test", "v3.0.4")
+        self.assertIn("missing Android DEX", result.stderr)
+        with zipfile.ZipFile(bundle, "a") as archive:
+            archive.writestr("classes.dex", b"not Android bytecode")
+        (self.repo / "build-tools/test").mkdir(parents=True)
+        (self.repo / "build-tools/test/dexdump").touch()
+        result = self.script("validate_dex.py", str(bundle), "--sdk", str(self.repo))
+        self.assertIn("malformed DEX header", result.stderr)
