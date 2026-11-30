@@ -19,6 +19,7 @@ import app.morphe.patcher.patch.classDefBy
 import app.morphe.patcher.patch.classDefByOrNull
 import app.morphe.patcher.util.getMutableMethod
 import app.morphe.patcher.util.getReference
+import app.morphe.patcher.util.matchSingle
 import app.morphe.patches.shared.misc.fix.proto.protoDefaultInstanceFingerprint
 import app.morphe.util.findInstructionIndicesReversed
 import app.morphe.util.findInstructionIndicesReversedOrThrow
@@ -160,7 +161,7 @@ internal fun resolveJamQueueAbi(): JamQueueAbi {
     val enqueue = queueMatch.originalMethod
     val command = resolveProto(enqueue.parameters().singleOrNull(), "queue command")
     val managerConstructor =
-        queueManagerConstructorFingerprint(manager.type).originalMethod
+        queueManagerConstructorFingerprint(manager.type).matchSingle().originalMethod
     val executor =
         manager.fields.singleOrNull { it.type == EXECUTOR }
             ?: error("Missing or ambiguous â€“ Jam queue executor")
