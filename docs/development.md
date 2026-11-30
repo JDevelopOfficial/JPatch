@@ -1,5 +1,8 @@
 # JPatch development and releases
 
+See [permanent branding](branding/README.md) for the asset inventory, regeneration,
+previews and upstream-import protection.
+
 Use main for production and a feature branch for development. The daily job checks numeric stable Morphe tags under refs/upstream/tags. An unchanged baseline skips the build. A new release advances the JPatch patch version once, starting at 3.0.4. The import uses a disposable worktree, preserves local automation and stops on merge conflicts or changed upstream licensing files.
 
 CI runs the automation scenarios, Gradle tests, checks, patch list generation, Android compilation, branding and DEX validation. Release assets include the MPP, Manager metadata, patch list, scoped changelog, checksums, LICENSE and NOTICE. Managers can use https://github.com/JDevelopOfficial/JPatch/releases/latest/download/patches-bundle.json after first publication.

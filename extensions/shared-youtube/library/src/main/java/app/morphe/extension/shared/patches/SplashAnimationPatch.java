@@ -117,8 +117,9 @@ public class SplashAnimationPatch {
     }
 
     // Fill colors used by the JPatch splash mark.
-    private static final String BRAND_PRIMARY_COLOR = "[0.501961,0.317647,0.67451,1]";
-    private static final String BRAND_SECONDARY_COLOR = "[1,0.74902,0.278431,1]";
+    // Exact serialized colours in the generated JPatch Lottie assets.
+    private static final String BRAND_PRIMARY_COLOR = "[0.5450980392156862,0.0,0.0196078431372549,1]";
+    private static final String BRAND_SECONDARY_COLOR = "[1.0,1.0,1.0,1]";
 
     public static SplashScreenAnimationStyle getDefaultStyle() {
         return getDefaultLottieStyle();
@@ -156,7 +157,9 @@ public class SplashAnimationPatch {
         }
 
         if (style.isMonochrome) {
-            final String flatColor = getColorStringArray(ThemeUtils.getAppForegroundColor());
+            // Keep the black backing and use white lettering in monochrome mode,
+            // so both light and dark splash themes remain legible.
+            final String flatColor = "[1.0,1.0,1.0,1]";
             replaceColorsAndPlay(view, animation, Map.of(
                     BRAND_PRIMARY_COLOR, flatColor,
                     BRAND_SECONDARY_COLOR, flatColor

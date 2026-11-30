@@ -1,5 +1,7 @@
 # JPatch
 
+![JPatch](docs/branding/jpatch-wordmark.svg)
+
 JPatch is an independent patch bundle based on
 [Morphe Patches](https://github.com/MorpheApp/morphe-patches).
 

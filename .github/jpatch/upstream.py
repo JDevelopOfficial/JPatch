@@ -1,6 +1,7 @@
 """Stable upstream detection and transactional, source-only JPatch imports."""
 import argparse
 import datetime as dt
+import json
 import os
 from pathlib import Path
 import re
@@ -13,7 +14,13 @@ SEMVER = r"(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)"
 # Fork-owned files stay local. Source/build changes elsewhere must merge cleanly.
 EXCLUDES = [".github", "gradle.properties", "README.md", "JPATCH-CHANGELOG.md",
             "docs/development.md", "docs/automation-audit.md", "patches-list.json",
-            "patches-bundle.json"]
+            "patches-bundle.json", "docs/branding"]
+
+
+def branding_paths():
+    """Protect only fork-owned artwork, leaving upstream code available to merge."""
+    manifest = Path("docs/branding/manifest.json")
+    return list(json.loads(manifest.read_text(encoding="utf-8"))) if manifest.exists() else []
 
 
 def git(*args, cwd=None, data=None):
@@ -80,7 +87,7 @@ def import_release(target, tag):
         raise ValueError("JPatch version already tagged; review release state")
     base = value("rev-parse", "HEAD")
     diff = git("diff", "--binary", previous, target, "--", ".",
-               *(":(exclude)" + path for path in EXCLUDES))
+               *(":(exclude)" + path for path in EXCLUDES + branding_paths()))
     with tempfile.TemporaryDirectory(prefix="jpatch-import-") as temporary:
         work = Path(temporary) / "candidate"
         git("worktree", "add", "--detach", str(work), base)

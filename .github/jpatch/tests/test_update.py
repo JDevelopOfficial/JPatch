@@ -1,4 +1,5 @@
 import os
+import hashlib
 import json
 from pathlib import Path
 import shutil
@@ -92,6 +93,37 @@ class UpdateTests(unittest.TestCase):
         self.assertEqual(self.git("status", "--porcelain"), "")
         self.assertEqual(self.git("worktree", "list", "--porcelain").count("worktree "), 1)
 
+    def test_import_preserves_permanent_branding(self):
+        artwork = b"\x89PNG\x00approved JPatch artwork"
+        (self.repo / "patches-bundle.png").write_bytes(artwork)
+        self.write("docs/branding/manifest.json", json.dumps({
+            "patches-bundle.png": hashlib.sha256(artwork).hexdigest()
+        }))
+        self.commit("permanent fork artwork")
+        target = self.update()
+        self.git("switch", "upstream")
+        self.write("patches-bundle.png", "replacement upstream artwork")
+        self.commit("upstream artwork changed")
+        target = self.git("rev-parse", "HEAD")
+        self.git("update-ref", "refs/upstream/tags/v2.5.0", target)
+        self.git("switch", "fork")
+        result = self.script("upstream.py", "import", target, "v2.5.0")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual((self.repo / "patches-bundle.png").read_bytes(), artwork)
+        self.assertEqual((self.repo / "extensions/music/patch").read_text().strip(), "new")
+
+    def test_branding_audit_rejects_worktree_drift(self):
+        self.write("art.svg", "approved")
+        self.write("docs/branding/manifest.json", json.dumps({
+            "art.svg": hashlib.sha256(b"approved\n").hexdigest()
+        }))
+        self.commit("approved art")
+        self.assertEqual(self.script("check_branding.py").returncode, 0)
+        self.write("art.svg", "overwritten")
+        self.assertIn("artwork drift", self.script("check_branding.py").stderr)
+        (self.repo / "art.svg").unlink()
+        self.assertIn("Missing or invalid", self.script("check_branding.py").stderr)
+
     def test_malformed_bundle(self):
         bundle = self.repo / "test.mpp"
         with zipfile.ZipFile(bundle, "w") as archive:
@@ -102,6 +134,11 @@ class UpdateTests(unittest.TestCase):
             archive.writestr("classes.dex", b"not Android bytecode")
         (self.repo / "build-tools/test").mkdir(parents=True)
         (self.repo / "build-tools/test/dexdump").touch()
+        result = self.script("validate_dex.py", str(bundle), "--sdk", str(self.repo))
+        self.assertIn("malformed DEX header", result.stderr)
+        # Extension payloads must not evade validation through their MPE suffix.
+        with zipfile.ZipFile(bundle, "w") as archive:
+            archive.writestr("extensions/shared.mpe", b"not Android bytecode")
         result = self.script("validate_dex.py", str(bundle), "--sdk", str(self.repo))
         self.assertIn("malformed DEX header", result.stderr)
 

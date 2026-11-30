@@ -164,12 +164,9 @@ final class AboutDialogStyle {
             + "});});</script>";
 
     /**
-     * The mark of the Morphe logo, drawn in place so it needs no network and is there from the start.
+     * The JPatch mark, drawn in place so it needs no font or network.
      */
-    static final String LOGO = "<svg viewBox='0 0 100 100'>"
-            + "<rect width='100' height='100' rx='22' fill='#20242B'/>"
-            + "<text x='50' y='64' text-anchor='middle' font-size='42' font-weight='bold' fill='white'>JP</text>"
-            + "</svg>";
+    static final String LOGO = JPatchArtwork.LOGO;
 
     /**
      * Dummy url of the button closing a dialog.

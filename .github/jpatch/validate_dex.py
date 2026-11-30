@@ -33,7 +33,8 @@ def main():
     count = 0
     with zipfile.ZipFile(args.mpp) as bundle, tempfile.TemporaryDirectory() as temp:
         for name in bundle.namelist():
-            if not name.endswith(".dex"):
+            # MPE extension payloads are raw Android DEX too, despite the suffix.
+            if not name.endswith((".dex", ".mpe")):
                 continue
             data = bundle.read(name)
             validate(data)

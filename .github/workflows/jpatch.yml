@@ -85,6 +85,7 @@ jobs:
           set -euo pipefail
           test -n "$GITHUB_TOKEN" || { echo 'Registry authentication is missing'; exit 1; }
           python3 .github/jpatch/check_branding.py
+          python3 .github/jpatch/validate_branding_android.py --sdk "$ANDROID_HOME"
           bash ./gradlew :patches:test :patches:check :patches:generatePatchesList "-Pversion=$VERSION" "-Pgpr.user=$PACKAGE_USER" --no-daemon
           bash ./gradlew :patches:buildAndroid "-Pversion=$VERSION" "-PpatchesSource=https://github.com/$GITHUB_REPOSITORY" "-Pgpr.user=$PACKAGE_USER" --no-daemon
           mkdir release
