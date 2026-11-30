@@ -35,7 +35,7 @@ patched app's `res/raw/` alongside the libraries. Release metadata validation
 rejects absent or byte-modified notices. Retain these files in downstream
 redistributions, including extracted JavaScript copies.
 
-## SponsorBlock artwork: unresolved, not cleared for publication
+## SponsorBlock animated artwork
 
 Both `sponsorblock/drawable/morphe_sb_logo.xml` and `morphe_sb_logo_bold.xml`
 cite [this exact SVG at revision e1d656f43f8b3cfb40e1c521e4103d61db756872](https://github.com/ajayyy/SponsorBlock/blob/e1d656f43f8b3cfb40e1c521e4103d61db756872/public/icons/PlayerStartIconSponsorBlocker.svg).
@@ -48,8 +48,7 @@ a 24 by 24 viewport, an outlined shield and a filled play triangle (inverting
 the interior). The bold adaptation widens the shield border and rounds the
 filled play triangle, using two paths. Both add scale animations on
 `icon_group`. These are adaptations of the cited drawing, not independent art.
-Their Ajay Ramachandran copyright comments must not be removed as a substitute
-for resolving permission.
+Their Ajay Ramachandran copyright comments are retained.
 
 The SVG's RDF metadata contains a format/type but no licence grant. The
 [README at the cited revision](https://github.com/ajayyy/SponsorBlock/blob/e1d656f43f8b3cfb40e1c521e4103d61db756872/README.md)
@@ -58,13 +57,17 @@ Alexander Kahlkopf under the iconmonstr licence, without mapping this SVG to
 an author or licence. The repository's GPL statement, licence history and
 dependency attribution files do not resolve that mapping. Neither the source
 URL nor the Android copyright comments establish an artwork-specific grant.
-Redistribution and modification permission therefore remain unverified.
+SponsorBlock maintainer Ajay Ramachandran directly confirmed to the project
+that this logo is licensed under the MIT License. This confirmation covers
+the logo artwork and its adaptations; private correspondence and personal
+details are not included here. The source commit
+`bcfe4924e298873d7e8a37c18ad99bdb03dfbdd8` also identifies Ajay as author of
+the SVG introduction. The complete [MIT notice](../patches/src/main/resources/sponsorblock/drawable/sponsorblock-logo-MIT.txt)
+is retained with source, copied into the JPatch MPP, and copied into patched
+apps as `res/raw/sponsorblock-logo-MIT.txt`.
 
-Before public source distribution, obtain asset-specific provenance and licence
-confirmation from the rights holder, or replace both drawings. A proposed
-independent replacement is a simple geometric "skip segment" symbol: two right
-triangles and an end bar, drawn from new coordinates, without the SponsorBlock
-shield or its paths. Preserve resource names, white tint, tap animation and
-click handling so SponsorBlock functionality and placement stay unchanged.
-No replacement is included in this correction; the main JPatch logo and action
-button placement are unchanged. Keep publication disabled pending resolution.
+MIT permits modification and redistribution subject to retaining its copyright
+and permission notice; those terms are compatible with GPLv3. The MIT notice
+accompanies the artwork while the containing patch project retains its GPLv3
+terms. No SponsorBlock trademark permission is implied; the artwork identifies
+the SponsorBlock integration and remains credited to its source and author.

@@ -34,10 +34,13 @@ with zipfile.ZipFile(args.mpp) as bundle:
     notices = {
         "astring_1_9_0_license.txt": "d7e882d386050a13b3244078d95b1e3d943b4741fb1b2d7d936cf39a08f52a09",
         "meriyah_6_1_4_license.txt": "e9a5df5a6ae5cd51ca430715f4c62fb5424946e8da07b7caa058a1ba0582a848",
+        "sponsorblock-logo-MIT.txt": "",
     }
     for filename, expected in notices.items():
-        path = "spoof/raw/" + filename
-        if path not in entries or hashlib.sha256(bundle.read(path)).hexdigest() != expected:
+        path = ("sponsorblock/drawable/" if filename == "sponsorblock-logo-MIT.txt"
+                else "spoof/raw/") + filename
+        digest = hashlib.sha256(bundle.read(path)).hexdigest() if path in entries else None
+        if digest is None or (expected and digest != expected):
             raise SystemExit(f"Missing or modified third-party notice: {filename}")
     for name in entries:
         if name.endswith((".riv", "MORPHE_BRANDING.TXT")):

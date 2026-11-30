@@ -197,6 +197,12 @@ private val sponsorBlockResourcePatch = patch {
             "morphe_sb_voting"
         )
 
+        // Retain the upstream artwork licence in the patched application's resources.
+        copyResources(
+            "sponsorblock",
+            ResourceGroup("raw", "sponsorblock-logo-MIT.txt")
+        )
+
         addTopControl(
             "sponsorblock",
             "@+id/morphe_sb_voting_button",

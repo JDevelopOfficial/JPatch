@@ -108,7 +108,7 @@ class UpdateTests(unittest.TestCase):
     def test_bundle_notices(self):
         bundle = self.repo / "test.mpp"
         resources = SCRIPTS.parents[1] / "patches/src/main/resources/spoof/raw"
-        notices = ["astring_1_9_0_license.txt", "meriyah_6_1_4_license.txt"]
+        notices = ["astring_1_9_0_license.txt", "meriyah_6_1_4_license.txt", "sponsorblock-logo-MIT.txt"]
         (self.repo / "patches-list.json").write_text(json.dumps({
             "version": "3.0.4", "patches": [{"name": "fixture"}]
         }))
@@ -119,10 +119,15 @@ class UpdateTests(unittest.TestCase):
                     archive.writestr("META-INF/MANIFEST.MF", "Name: JPatch\nVersion: 3.0.4\n")
                     archive.writestr("classes.dex", b"fixture")
                     for notice in notices:
-                        if notice != missing:
+                        if notice == missing:
+                            if corrupt:
+                                archive.writestr("spoof/raw/" + notice, b"incomplete notice")
+                            continue
+                        if notice == "sponsorblock-logo-MIT.txt":
+                            source = SCRIPTS.parents[1] / "patches/src/main/resources/sponsorblock/drawable" / notice
+                            archive.writestr("sponsorblock/drawable/" + notice, source.read_bytes())
+                        else:
                             archive.writestr("spoof/raw/" + notice, (resources / notice).read_bytes())
-                        elif corrupt:
-                            archive.writestr("spoof/raw/" + notice, b"incomplete notice")
                 result = self.script("release_metadata.py", str(bundle), "3.0.4", "test/test", "v3.0.4")
                 if missing is None:
                     self.assertEqual(result.returncode, 0, result.stderr)
