@@ -1,4 +1,5 @@
 import os
+import json
 from pathlib import Path
 import shutil
 import subprocess
@@ -103,3 +104,28 @@ class UpdateTests(unittest.TestCase):
         (self.repo / "build-tools/test/dexdump").touch()
         result = self.script("validate_dex.py", str(bundle), "--sdk", str(self.repo))
         self.assertIn("malformed DEX header", result.stderr)
+
+    def test_bundle_notices(self):
+        bundle = self.repo / "test.mpp"
+        resources = SCRIPTS.parents[1] / "patches/src/main/resources/spoof/raw"
+        notices = ["astring_1_9_0_license.txt", "meriyah_6_1_4_license.txt"]
+        (self.repo / "patches-list.json").write_text(json.dumps({
+            "version": "3.0.4", "patches": [{"name": "fixture"}]
+        }))
+        # DEX structure is checked separately by validate_dex.py.
+        for missing in [None, *notices]:
+            for corrupt in ([False] if missing is None else [False, True]):
+                with zipfile.ZipFile(bundle, "w") as archive:
+                    archive.writestr("META-INF/MANIFEST.MF", "Name: JPatch\nVersion: 3.0.4\n")
+                    archive.writestr("classes.dex", b"fixture")
+                    for notice in notices:
+                        if notice != missing:
+                            archive.writestr("spoof/raw/" + notice, (resources / notice).read_bytes())
+                        elif corrupt:
+                            archive.writestr("spoof/raw/" + notice, b"incomplete notice")
+                result = self.script("release_metadata.py", str(bundle), "3.0.4", "test/test", "v3.0.4")
+                if missing is None:
+                    self.assertEqual(result.returncode, 0, result.stderr)
+                else:
+                    self.assertNotEqual(result.returncode, 0)
+                    self.assertIn("Missing or modified third-party notice: " + missing, result.stderr)

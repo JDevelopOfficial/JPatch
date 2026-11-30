@@ -30,6 +30,15 @@ with zipfile.ZipFile(args.mpp) as bundle:
     entries = bundle.namelist()
     if not any(re.fullmatch(r"classes[0-9]*\.dex", name) for name in entries):
         raise SystemExit("MPP is missing Android DEX")
+    # Exact version-matched upstream notices must accompany the vendored code.
+    notices = {
+        "astring_1_9_0_license.txt": "d7e882d386050a13b3244078d95b1e3d943b4741fb1b2d7d936cf39a08f52a09",
+        "meriyah_6_1_4_license.txt": "e9a5df5a6ae5cd51ca430715f4c62fb5424946e8da07b7caa058a1ba0582a848",
+    }
+    for filename, expected in notices.items():
+        path = "spoof/raw/" + filename
+        if path not in entries or hashlib.sha256(bundle.read(path)).hexdigest() != expected:
+            raise SystemExit(f"Missing or modified third-party notice: {filename}")
     for name in entries:
         if name.endswith((".riv", "MORPHE_BRANDING.TXT")):
             raise SystemExit(f"Retired branding payload in {name}")

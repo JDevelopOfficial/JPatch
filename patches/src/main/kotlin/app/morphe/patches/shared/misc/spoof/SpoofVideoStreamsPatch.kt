@@ -96,7 +96,9 @@ private val spoofVideoStreamsResourcePatch = patch {
             ResourceGroup(
                 "raw",
                 "astring-1.9.0.min.js",
+                "astring_1_9_0_license.txt",
                 "meriyah-6.1.4.min.js",
+                "meriyah_6_1_4_license.txt",
                 "polyfill.js",
                 "yt.solver.core.js", // yt-dlp-ejs 0.8.1: https://github.com/MorpheApp/ejs/releases/tag/v0.8.1
                 "yt.solver.wrapper.js",

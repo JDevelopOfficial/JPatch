@@ -1,0 +1,2 @@
+# Preserve downloaded third-party notices byte-for-byte on every platform.
+patches/src/main/resources/spoof/raw/*_license.txt -text

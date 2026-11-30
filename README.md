@@ -33,4 +33,7 @@ custom feature. See the [development and release guide](docs/development.md).
 JPatch is distributed under [GPLv3](LICENSE), with the additional terms and
 upstream notices in [NOTICE](NOTICE). The original patches and patching
 infrastructure are credited to [Morphe contributors](https://github.com/MorpheApp).
+
+See the [third-party licence review](docs/third-party-licenses.md) for bundled
+JavaScript notices and the unresolved SponsorBlock artwork provenance.
 JPatch is independently maintained.
