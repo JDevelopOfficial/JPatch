@@ -1,39 +1,40 @@
 # JPatch
 
-JPatch is an independent patch bundle based on
-[Morphe Patches](https://github.com/MorpheApp/morphe-patches).
+An independent Android patch bundle featuring additional customisations, improvements and patches based on Morphe Patches.
 
-## Custom features
+## Features
 
-- **Speed & Pitch for YouTube Music 9.30.53** adds a player action-bar button
-  with playback speed from 25% to 300%, independent pitch from 50% to 200%,
-  linked pitch, and reset. Settings apply during playback and are saved for
-  later tracks and app restarts. See [Speed & Pitch](docs/speed-pitch.md).
+- All supported upstream patches.
+- Independent playback speed and pitch controls for YouTube Music.
+- Automatic patch bundle updates.
+- Additional custom features in development.
 
-## Use the bundle
+## Installation
 
-Import the JPatch `.mpp` as a local source in a compatible patch manager, then
-select a compatible stock APK and the patches you want to apply.
+1. Open Morphe Manager.
+2. Navigate to Sources and add a remote patch source.
+3. Enter the following URL:
 
-## Upstream Updates
+`https://github.com/JDevelopOfficial/JPatch/releases/latest/download/patches-bundle.json`
 
-JPatch retains the original upstream patches alongside its additional custom features, with independent JPatch branding.
+4. Select JPatch and apply your preferred patches.
 
-The update workflow checks stable Morphe release tags and increments JPatch's patch version after a successful import. See the [development and release guide](docs/development.md) for validation and publication settings.
+Manual downloads are also available on the [Releases page](https://github.com/JDevelopOfficial/JPatch/releases).
 
-Updates are validated before publication to minimise compatibility issues.
+## Updates
 
-## Development
+JPatch automatically checks for stable upstream updates. Changes are tested and validated before publication.
 
-`main` is the production branch. Create a separate feature branch for each
-custom feature. See the [development and release guide](docs/development.md).
+## Links
 
-## License and upstream credit
+- [Releases](https://github.com/JDevelopOfficial/JPatch/releases)
+- [Report an issue](https://github.com/JDevelopOfficial/JPatch/issues)
+- [Development guide](docs/development.md)
 
-JPatch is distributed under [GPLv3](LICENSE), with the additional terms and
-upstream notices in [NOTICE](NOTICE). The original patches and patching
-infrastructure are credited to [Morphe contributors](https://github.com/MorpheApp).
+## Credits and License
 
-See the [third-party licence review](docs/third-party-licenses.md) for bundled
-JavaScript notices and the unresolved SponsorBlock artwork provenance.
-JPatch is independently maintained.
+JPatch is independently maintained by JDevelopOfficial and based on [Morphe Patches](https://github.com/MorpheApp/morphe-patches).
+
+Distributed under the [GPLv3 license](LICENSE), with additional terms and attribution in [NOTICE](NOTICE).
+
+JPatch is not an official Morphe project.
