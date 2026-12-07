@@ -1,7 +1,7 @@
 ![JPatch](docs/branding/jpatch-wordmark.svg)
 
-JPatch is an independent patch bundle based on
-[Morphe Patches](https://github.com/MorpheApp/morphe-patches).
+An independent Android patch bundle featuring additional customisations,
+improvements and patches based on [Morphe Patches](https://github.com/MorpheApp/morphe-patches).
 
 ## Install with Morphe Manager
 
@@ -26,8 +26,14 @@ and import it as a local source in Morphe Manager.
 
 ## Features and help
 
-JPatch includes upstream patches plus custom features such as
-[Speed & Pitch for YouTube Music 9.30.53](docs/speed-pitch.md).
+- All supported upstream patches.
+- [Independent Speed & Pitch controls for YouTube Music 9.30.53](docs/speed-pitch.md).
+- Checks for stable upstream updates, with validation before publication.
+- Additional custom features in development.
+
+Automatic bundle delivery depends on publication being enabled after the first release.
+[Report an issue](https://github.com/JDevelopOfficial/JPatch/issues) or browse
+[Releases](https://github.com/JDevelopOfficial/JPatch/releases).
 See the [development guide](docs/development.md) for builds, upstream updates
 and release details.
 
@@ -39,3 +45,5 @@ infrastructure are credited to [Morphe contributors](https://github.com/MorpheAp
 
 SponsorBlock artwork licensing has been resolved under MIT, with its notice
 preserved. See the [third-party licence review](docs/third-party-licenses.md).
+
+JPatch is independently maintained by JDevelopOfficial and is not an official Morphe project.
