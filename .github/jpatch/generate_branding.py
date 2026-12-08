@@ -5,6 +5,7 @@ formats share its cubic curves, including the original Lottie animation.
 """
 import hashlib
 import json
+import base64
 from pathlib import Path
 import re
 import subprocess
@@ -134,10 +135,30 @@ def main():
         import struct
         w, h = struct.unpack('>II', path.read_bytes()[16:24])
         width = min(w * .94, h * .80 * 1434/231)
-        png(path, w, h, [rectangle(w, h, '#000000')] + lettering(width, (w-width)/2, (h-width*231/1434)/2))
+        wordmark = lettering(width, (w-width)/2, (h-width*231/1434)/2)
+        if '_light.png' in path.name:
+            # A fine dark edge keeps the white letters legible over light headers.
+            edge = []
+            for letter in wordmark:
+                if letter['color'].upper() == '#FFFFFF':
+                    for dx, dy in ((-.55, 0), (.55, 0), (0, -.55), (0, .55)):
+                        edge.append(shape(pathdata(letter), '#202020', x=dx, y=dy))
+            wordmark = edge + wordmark
+        png(path, w, h, wordmark)
     for theme in ('dark', 'light'):
-        vector(RES / f'change-header/drawable/morphe_header_{theme}.xml', 129, 129,
-               [rectangle(129, 48, '#000000')] + lettering(115, 7, 14.74), height=48)
+        shapes = lettering(115, 7, 14.74)
+        path = RES / f'change-header/drawable/morphe_header_{theme}.xml'
+        if theme == 'light':
+            # Outline only the white fills, keeping the approved red and white lettering.
+            body = []
+            for item in shapes:
+                stroke = ' android:strokeColor="#202020" android:strokeWidth="0.7"' if item['color'].upper() == '#FFFFFF' else ''
+                body.append(f'    <path android:fillColor="{item["color"]}" android:fillType="evenOdd" android:pathData="{pathdata(item)}"{stroke}/>')
+            write(path, '<?xml version="1.0" encoding="utf-8"?>\n'
+                  '<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="129dp" android:height="48dp" android:viewportWidth="129" android:viewportHeight="48">\n'
+                  + '\n'.join(body) + '\n</vector>\n')
+        else:
+            vector(path, 129, 129, shapes, height=48)
     for path in (RES / 'settings/drawable').glob('morphe_settings_icon*.xml'):
         if path.stem.endswith('dynamic'):
             continue
@@ -150,8 +171,9 @@ def main():
     write(reddit, code)
     for name in ['morphe_startup_animation.json', 'morphe_startup_animation_play.json']:
         write(RES / 'custom-branding/raw' / name, json.dumps(animation(), separators=(',', ':')) + '\n')
-    logo = svg(512, 512, icon).strip().replace('"', "'")
-    write(JAVA / 'JPatchArtwork.java', 'package app.morphe.extension.shared.settings.preference.about;\n\n/** Generated from docs/branding/geometry.json; no font or network dependency. */\nfinal class JPatchArtwork {\n    private JPatchArtwork() {}\n    static final String LOGO = "' + logo + '";\n}\n')
+    logo_png = base64.b64encode((ART / 'jpatch-wordmark-transparent.png').read_bytes()).decode('ascii')
+    logo = '<img src="data:image/png;base64,' + logo_png + '" alt="JPatch" />'
+    write(JAVA / 'JPatchArtwork.java', 'package app.morphe.extension.shared.settings.preference.about;\n\n/** Generated from the approved transparent PNG wordmark. */\nfinal class JPatchArtwork {\n    private JPatchArtwork() {}\n    static final String LOGO = "' + logo.replace('"', '\\"') + '";\n}\n')
     board = [rectangle(1200, 680, '#F5F5F5'), rectangle(600, 680, '#161616', 600, 0)]
     for x in (0, 600):
         board += [rectangle(552, 150, '#000000', x+24, 24)] + lettering(510, x+45, 58)

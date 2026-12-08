@@ -110,18 +110,19 @@ final class AboutStylesheet {
                 gap: 16px;
             }
             .app-logo {
-                width: 64px;
-                height: 64px;
+                width: 144px;
+                height: 40px;
                 flex-shrink: 0;
-                border-radius: 20px;
-                /* Leaves the mark as large in its tile as Morphe itself draws it. */
-                padding: 12px;
-                background: rgba(128, 128, 128, 0.12);
+                padding: 0;
+                background: transparent;
             }
-            .app-logo svg {
+            .app-logo img {
                 display: block;
                 width: 100%;
                 height: 100%;
+                object-fit: contain;
+                /* Retains contrast for the white letters on a light app theme. */
+                filter: drop-shadow(0 0 1px #202020);
             }
             .app-name {
                 font-size: 24px;
