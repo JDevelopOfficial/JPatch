@@ -131,6 +131,71 @@ class UpdateTests(unittest.TestCase):
         self.assertEqual(self.git("status", "--porcelain"), "")
         self.assertEqual(self.git("worktree", "list", "--porcelain").count("worktree "), 1)
 
+    def test_reviewed_compatibility_resolution_is_applied_for_exact_inputs(self):
+        target = self.update()
+        path = "custom-feature"
+        original = subprocess.check_output(["git", "show", "HEAD:" + path], cwd=self.repo)
+        resolved = b"v2.5.0-compatible feature\n"
+        self.write(".github/jpatch/import-resolutions/" + target + ".json", json.dumps({
+            "compatibility": {path: {
+                "inputs": [None, hashlib.sha256(original).hexdigest(), None],
+                "file": "compatibility.resolved",
+                "sha256": hashlib.sha256(resolved).hexdigest(),
+                "reason": "Test-only exact input compatibility review"
+            }}
+        }))
+        (self.repo / ".github/jpatch/import-resolutions/compatibility.resolved").write_bytes(resolved)
+        self.commit("add reviewed API compatibility fixture")
+        result = self.script("upstream.py", "import", target, "v2.5.0")
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertEqual((self.repo / path).read_bytes().replace(b"\r\n", b"\n"), resolved)
+
+    def test_reviewed_compatibility_resolution_rejects_changed_inputs(self):
+        target = self.update()
+        path = "custom-feature"
+        resolved = b"must not apply\n"
+        self.write(".github/jpatch/import-resolutions/" + target + ".json", json.dumps({
+            "compatibility": {path: {
+                "inputs": [None, "0" * 64, None],
+                "file": "compatibility.resolved",
+                "sha256": hashlib.sha256(resolved).hexdigest(),
+                "reason": "Test-only exact input compatibility review"
+            }}
+        }))
+        (self.repo / ".github/jpatch/import-resolutions/compatibility.resolved").write_bytes(resolved)
+        self.commit("add stale API compatibility fixture")
+        before = self.git("rev-parse", "HEAD")
+        result = self.script("upstream.py", "import", target, "v2.5.0")
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn('"path": "custom-feature"', result.stdout)
+        self.assertIn("reviewed compatibility input hash mismatch", result.stdout)
+        self.assertEqual(self.git("rev-parse", "HEAD"), before)
+        self.assertEqual(self.git("status", "--porcelain"), "")
+
+    def test_v250_speed_pitch_resolutions_preserve_settings_and_use_public_apis(self):
+        import_resolutions = SCRIPTS / "import-resolutions"
+        review = json.loads((import_resolutions / "26846266c8c5f747507cddb92fc3965bb02e4d0c.json").read_text(encoding="utf-8"))
+        speed_path = "extensions/music/src/main/java/app/morphe/extension/music/patches/SpeedPitchActionBar.java"
+        patch_path = "patches/src/main/kotlin/app/morphe/patches/music/video/speed/PlaybackSpeedPatch.kt"
+        speed = (import_resolutions / review["compatibility"][speed_path]["file"]).read_text(encoding="utf-8")
+        patch = (import_resolutions / review["compatibility"][patch_path]["file"]).read_text(encoding="utf-8")
+        self.assertIn("new CustomDialog.Builder(current)", speed)
+        self.assertIn('CustomDialog.createButton(current, "Reset"', speed)
+        self.assertIn("themed.addContent(reset)", speed)
+        self.assertIn("reset.setMinHeight(dp(current, 48))", speed)
+        self.assertIn("new Slider(current, controls, SPEED, 25, 300)", speed)
+        self.assertIn("new Slider(current, controls, PITCH, 50, 200)", speed)
+        self.assertIn("private static final int STEP = 5", speed)
+        self.assertIn("Settings.PLAYBACK_SPEED.save(value)", speed)
+        self.assertIn("Settings.PLAYBACK_PITCH.save(value)", speed)
+        self.assertIn("Settings.PLAYBACK_SPEED_CHANGE_PITCH.save(checked)", speed)
+        self.assertIn("Settings.PLAYBACK_SPEED_CHANGE_PITCH.get()", speed)
+        self.assertIn("Settings.PLAYBACK_SPEED.save(100)", speed)
+        self.assertIn("Settings.PLAYBACK_PITCH.save(100)", speed)
+        self.assertIn("PlaybackSpeedPatch.requestRefresh()", speed)
+        self.assertIn("app.morphe.patcher.util.addInstructionsAtControlFlowLabel", patch)
+        self.assertNotIn("app.morphe.util.addInstructionsAtControlFlowLabel", patch)
+
     def test_branding_transform_is_limited_to_explicit_string_keys(self):
         from upstream_merge import branded, merge_string_resources
         policy = {"replace_morphe": ["morphe_about_title"], "overrides": {"morphe_settings_about_update_hint": "Use JPatch"}}

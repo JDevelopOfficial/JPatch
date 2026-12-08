@@ -28,5 +28,27 @@
     "file": "SplashAnimationPatch.kt.resolved",
     "sha256": "023e1c0458cc388c6ef2bc165f85ad6b144ab85a2b5d1456df5645b673c79e0d",
     "reason": "Keep upstream addMethod API; do not restore retired Morphe Rive dependency or forced glow default."
+  },
+  "compatibility": {
+    "extensions/music/src/main/java/app/morphe/extension/music/patches/SpeedPitchActionBar.java": {
+      "inputs": [
+        null,
+        "806f32db66418fa5b78eb3b693dc7b03fbc89c7e318670ab9b80aa498aa08519",
+        null
+      ],
+      "file": "SpeedPitchActionBar.v2.5.0.resolved",
+      "sha256": "f4cb3ef2064010b52a009aa8308e592a9d3108c7e8c4218803bb184183e3cae7",
+      "reason": "Adapt fork Speed & Pitch source to Morphe v2.5.0 dialog and patcher utility APIs; behavior preserved."
+    },
+    "patches/src/main/kotlin/app/morphe/patches/music/video/speed/PlaybackSpeedPatch.kt": {
+      "inputs": [
+        "233e89c72ffc264393a0d255ebf3cb30e447adf3200528b9f4118ccee7d977db",
+        "2b85e0f3ac9e21317fda7fc69197ae9df45f5ace07026b0eaf62d6fc304e0fa3",
+        "233e89c72ffc264393a0d255ebf3cb30e447adf3200528b9f4118ccee7d977db"
+      ],
+      "file": "PlaybackSpeedPatch.v2.5.0.resolved",
+      "sha256": "d549720015286d5153d2e233f3cb773af1903e3c0d83b4febd64ac03d462b135",
+      "reason": "Adapt fork Speed & Pitch source to Morphe v2.5.0 dialog and patcher utility APIs; behavior preserved."
+    }
   }
 }

@@ -165,11 +165,18 @@ def merge_sources(previous, target, work, excludes):
     base, ours, theirs = (tree(ref, work) for ref in (previous, 'HEAD', target))
     excluded = lambda p: any(p == x or p.startswith(x + '/') for x in excludes)
     paths = sorted(p for p in base.keys() | theirs.keys() if base.get(p) != theirs.get(p) and not excluded(p))
-    all_blobs = blobs([t[p][2] for p in paths for t in (base, ours, theirs) if p in t], work)
     policy = work / '.github/jpatch/branding-strings.json'
     keys = json.loads(policy.read_text(encoding='utf-8')) if policy.exists() else {}
     review_file = work / '.github/jpatch/import-resolutions' / (target + '.json')
     reviews = json.loads(review_file.read_text(encoding='utf-8')) if review_file.exists() else {}
+    compatibility = reviews.get('compatibility', {})
+    compatibility_oids = []
+    for path in compatibility:
+        if Path(path).is_absolute() or '..' in Path(path).parts:
+            raise ValueError('Invalid reviewed compatibility path')
+        compatibility_oids.extend(tree.get(path)[2] for tree in (base, ours, theirs) if tree.get(path))
+    all_blobs = blobs([t[p][2] for p in paths for t in (base, ours, theirs) if p in t]
+                      + compatibility_oids, work)
     conflicts, updates = [], {}
     for path in paths:
         entries = [t.get(path) for t in (base, ours, theirs)]
@@ -231,6 +238,28 @@ def merge_sources(previous, target, work, excludes):
                 conflicts.append((path, 'text conflict; explicit review required'))
         else:
             conflicts.append((path, 'text merge execution failed'))
+    # Some fork-owned files are not touched by the upstream diff, yet use APIs
+    # whose package or visibility changed. Apply only a reviewed, target-pinned
+    # full-file resolution when every base/local/upstream input hash matches.
+    for path, review in compatibility.items():
+        entries = [tree.get(path) for tree in (base, ours, theirs)]
+        if not entries[1] or any(entry and (entry[0] not in ('100644', '100755') or entry[1] != 'blob')
+                                 for entry in entries):
+            conflicts.append((path, 'reviewed compatibility file missing or unsupported'))
+            continue
+        contents = [all_blobs[entry[2]] if entry else None for entry in entries]
+        digests = [hashlib.sha256(content).hexdigest() if content is not None else None
+                   for content in contents]
+        if review.get('inputs') != digests:
+            conflicts.append((path, 'reviewed compatibility input hash mismatch'))
+            continue
+        resolved = work / '.github/jpatch/import-resolutions' / review['file']
+        if resolved.parent.resolve() != (work / '.github/jpatch/import-resolutions').resolve():
+            raise ValueError('Invalid reviewed compatibility resolution path')
+        result = resolved.read_bytes().replace(b'\r\n', b'\n')
+        if hashlib.sha256(result).hexdigest() != review['sha256']:
+            raise ValueError('Reviewed compatibility resolution checksum mismatch')
+        updates[path] = (result, entries[1][0])
     if conflicts:
         # JSON escaping prevents filenames injecting workflow commands or controls.
         for path, reason in conflicts:
