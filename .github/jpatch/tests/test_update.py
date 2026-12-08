@@ -10,6 +10,7 @@ import unittest
 import zipfile
 
 SCRIPTS = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(SCRIPTS))
 
 
 class UpdateTests(unittest.TestCase):
@@ -21,6 +22,8 @@ class UpdateTests(unittest.TestCase):
         self.git("config", "user.name", "Test")
         self.git("config", "user.email", "test@example.invalid")
         self.write("extensions/music/patch", "base")
+        self.write("already-removed-upstream", "same file")
+        self.write("delete-modify", "base")
         self.write(".github/workflows/test.yml", "upstream")
         self.commit("base")
         self.base = self.git("rev-parse", "HEAD")
@@ -30,7 +33,7 @@ class UpdateTests(unittest.TestCase):
         self.write(".github/jpatch/upstream-revision", self.base)
         self.write(".github/jpatch/version", "3.0.4")
         self.write("gradle.properties", "version = 3.0.4")
-        self.write("JPATCH-CHANGELOG.md", "# JPatch Changelog")
+        self.write("JPATCH-CHANGELOG.md", "\ufeff# JPatch Changelog")
         self.write("custom-feature", "fork feature")
         for name in ["check_branding.py", "retired-branding-blobs.txt"]:
             shutil.copyfile(SCRIPTS / name, self.repo / ".github/jpatch" / name)
@@ -43,7 +46,7 @@ class UpdateTests(unittest.TestCase):
     def write(self, name, value):
         path = self.repo / name
         path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(value + "\n")
+        path.write_text(value + "\n", encoding="utf-8")
 
     def commit(self, message):
         self.git("add", ".")
@@ -88,10 +91,81 @@ class UpdateTests(unittest.TestCase):
         self.write("extensions/music/patch", "fork change")
         self.commit("customize")
         before = self.git("rev-parse", "HEAD")
-        self.assertNotEqual(self.script("upstream.py", "import", target, "v2.5.0").returncode, 0)
+        result = self.script("upstream.py", "import", target, "v2.5.0")
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn('"path": "extensions/music/patch"', result.stdout)
+        self.assertIn("text conflict; explicit review required", result.stdout)
+        self.assertIn("unresolved upstream conflicts", result.stderr)
         self.assertEqual(self.git("rev-parse", "HEAD"), before)
         self.assertEqual(self.git("status", "--porcelain"), "")
         self.assertEqual(self.git("worktree", "list", "--porcelain").count("worktree "), 1)
+
+    def test_import_merges_shared_deletion(self):
+        self.git("switch", "upstream")
+        (self.repo / "already-removed-upstream").unlink()
+        self.commit("upstream removes shared file")
+        target = self.git("rev-parse", "HEAD")
+        self.git("update-ref", "refs/upstream/tags/v2.5.0", target)
+        self.git("switch", "fork")
+        (self.repo / "already-removed-upstream").unlink()
+        self.commit("fork removed same file")
+        result = self.script("upstream.py", "import", target, "v2.5.0")
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertFalse((self.repo / "already-removed-upstream").exists())
+
+    def test_import_rejects_delete_modify_conflict_with_path(self):
+        self.git("switch", "upstream")
+        (self.repo / "delete-modify").unlink()
+        self.commit("upstream removes file")
+        target = self.git("rev-parse", "HEAD")
+        self.git("update-ref", "refs/upstream/tags/v2.5.0", target)
+        self.git("switch", "fork")
+        self.write("delete-modify", "fork customization")
+        self.commit("fork modifies file")
+        before = self.git("rev-parse", "HEAD")
+        result = self.script("upstream.py", "import", target, "v2.5.0")
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn('"path": "delete-modify"', result.stdout)
+        self.assertIn("modified locally, deleted upstream", result.stdout)
+        self.assertEqual(self.git("rev-parse", "HEAD"), before)
+        self.assertEqual(self.git("status", "--porcelain"), "")
+        self.assertEqual(self.git("worktree", "list", "--porcelain").count("worktree "), 1)
+
+    def test_branding_transform_is_limited_to_explicit_string_keys(self):
+        from upstream_merge import branded, merge_string_resources
+        policy = {"replace_morphe": ["morphe_about_title"], "overrides": {"morphe_settings_about_update_hint": "Use JPatch"}}
+        original = (b'<resources><!-- <string name="morphe_about_title">Morphe sample</string> -->'
+                    b'<string name="morphe_about_title">Morphe about</string>'
+                    b'<string name="morphe_other">Morphe service</string></resources>')
+        result = branded("patches/src/main/resources/addresources/values/shared/strings.xml", original, policy)
+        self.assertIn(b">JPatch about</string>", result)
+        self.assertIn(b"Morphe sample", result)
+        self.assertIn(b">Morphe service</string>", result)
+        self.assertEqual(branded("patches/src/main/resources/other/strings.xml", original, policy), original)
+
+    def test_string_resources_merge_by_key_and_keep_both_additions(self):
+        from upstream_merge import merge_string_resources
+        path = "patches/src/main/resources/addresources/values/strings.xml"
+        base = (b'<resources>\n<string name="title">Morphe</string>\n'
+                b'<string name="old">Old</string>\n</resources>\n')
+        local = (b'<resources>\n<string name="title">JPatch</string>\n'
+                 b'<string name="old">Old</string>\n<string name="custom">Fork</string>\n</resources>\n')
+        upstream = (b'<resources>\n<string name="title">Morphe</string>\n'
+                    b'<string name="old">Old</string>\n<string name="new">Upstream</string>\n</resources>\n')
+        result = merge_string_resources(path, base, local, upstream,
+                                        {"replace_morphe": ["title"]})
+        self.assertIn(b'<string name="title">JPatch</string>', result)
+        self.assertIn(b'<string name="custom">Fork</string>', result)
+        self.assertIn(b'<string name="new">Upstream</string>', result)
+
+    def test_string_resources_reject_divergent_edits_to_same_key(self):
+        from upstream_merge import ImportConflict, merge_string_resources
+        path = "patches/src/main/resources/addresources/values/strings.xml"
+        base = b'<resources><string name="title">Original</string></resources>'
+        local = b'<resources><string name="title">Fork</string></resources>'
+        upstream = b'<resources><string name="title">Upstream</string></resources>'
+        with self.assertRaisesRegex(ImportConflict, 'title'):
+            merge_string_resources(path, base, local, upstream, {})
 
     def test_import_preserves_permanent_branding(self):
         artwork = b"\x89PNG\x00approved JPatch artwork"

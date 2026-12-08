@@ -62,9 +62,9 @@ def png(path, w, h, shapes):
     OUTPUTS.append(path)
 
 
-def vector(path, size, viewport, shapes):
+def vector(path, size, viewport, shapes, height=None):
     write(path, '<?xml version="1.0" encoding="utf-8"?>\n'
-          f'<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="{size}dp" android:height="{size}dp" android:viewportWidth="{viewport}" android:viewportHeight="{viewport}">\n' + ''.join(
+          f'<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="{size}dp" android:height="{height or size}dp" android:viewportWidth="{viewport}" android:viewportHeight="{height or viewport}">\n' + ''.join(
               f'    <path android:fillColor="{s["color"]}" android:fillType="evenOdd" android:pathData="{pathdata(s)}"/>\n' for s in shapes) + '</vector>\n')
 
 
@@ -135,6 +135,9 @@ def main():
         w, h = struct.unpack('>II', path.read_bytes()[16:24])
         width = min(w * .94, h * .80 * 1434/231)
         png(path, w, h, [rectangle(w, h, '#000000')] + lettering(width, (w-width)/2, (h-width*231/1434)/2))
+    for theme in ('dark', 'light'):
+        vector(RES / f'change-header/drawable/morphe_header_{theme}.xml', 129, 129,
+               [rectangle(129, 48, '#000000')] + lettering(115, 7, 14.74), height=48)
     for path in (RES / 'settings/drawable').glob('morphe_settings_icon*.xml'):
         if path.stem.endswith('dynamic'):
             continue

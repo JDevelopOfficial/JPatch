@@ -11,6 +11,8 @@
   "docs/branding/preview.png": "afbd26e672bfc11a2c153f47764dc91cf0a915ed8495a93682f379c05250f014",
   "extensions/reddit/src/main/java/app/morphe/extension/reddit/ui/MorpheSettingsIconVectorDrawable.java": "15c5cc5f41e27f601e2a40e77eb797716d6514cf3d106b902392767f1f94e660",
   "extensions/shared/library/src/main/java/app/morphe/extension/shared/settings/preference/about/JPatchArtwork.java": "11ab3e1f8e36a82687e72f978c6bead02b7f8bea762d7fc84b83ca7871983ae0",
+  "patches/src/main/resources/change-header/drawable/morphe_header_dark.xml": "db6276bac16d10c64b22de87176b1d71aec5d1283cc00d2e2a2fa5212ac4ab46",
+  "patches/src/main/resources/change-header/drawable/morphe_header_light.xml": "db6276bac16d10c64b22de87176b1d71aec5d1283cc00d2e2a2fa5212ac4ab46",
   "patches/src/main/resources/change-header/drawable-hdpi/morphe_header_custom_dark.png": "9b5cd1ecc0ce3999b25e61649a01fc50b83d29aa695ff95d0b0982c9f2f482c2",
   "patches/src/main/resources/change-header/drawable-hdpi/morphe_header_custom_light.png": "9b5cd1ecc0ce3999b25e61649a01fc50b83d29aa695ff95d0b0982c9f2f482c2",
   "patches/src/main/resources/change-header/drawable-xhdpi/morphe_header_custom_dark.png": "bcf2a1c2f20b8ded62aed35eb5e8a89ed0dc5ff777d7f1d360b07ee9f106cd79",

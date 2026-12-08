@@ -1,0 +1,32 @@
+{
+  "extensions/music/src/main/java/app/morphe/extension/music/patches/components/MusicActionButtonsFilter.java": {
+    "inputs": [
+      "d69fa3b118a30c53ccf9c97d498ebea89e250325cc07cabea46dbbbfb1318d10",
+      "6bd900a1858dc6937effa61b8188b6485ff0229b351b0d04c350955c999a6708",
+      "a07c066f88ec44678f28cab10cdf1923b1083500ea6d1d464213ba902fd1262f"
+    ],
+    "file": "MusicActionButtonsFilter.java.resolved",
+    "sha256": "743758a499e6b72ab74494f9a16f7c202d056235c9d18121933b5455285b9112",
+    "reason": "Keep both imports and both existing SpeedPitchActionBar guards; retain upstream filter changes."
+  },
+  "extensions/shared/library/src/main/java/app/morphe/extension/shared/settings/preference/about/MorpheAboutPreference.java": {
+    "inputs": [
+      "c7c5af0fc00910863f672fee68e5a3927067674a17c75be619d248764bb85fde",
+      "54452ec80c436f941b15aff1fbdb3a8c9f787e9b4489954d5d46c8ad3739bf73",
+      "b5ca1b1c92d9043b8c0de08ae4e9007b999949c8aa591c13dd36145580a4ce8e"
+    ],
+    "file": "MorpheAboutPreference.java.resolved",
+    "sha256": "888d79c0eb54807c961cf8306247c0a4d9316ef274dcbffa34ba69de66d5b04d",
+    "reason": "Keep upstream nonblocking About dialog while retaining local links-fetch independence."
+  },
+  "patches/src/main/kotlin/app/morphe/patches/youtube/layout/theme/SplashAnimationPatch.kt": {
+    "inputs": [
+      "3eb5ac887f31f25ac0ceaa292e3328cd19fe7dc1d3d63cd0edf7ddf47ebcfa6c",
+      "8f1640bd1b5842c6490264bc5f45e77fb8cacb8cd7a8d3a57dd265217ce6ac86",
+      "7171c2eb74613bc0139bacda4b4e7128bd3975fed4bd82a40b5ba96870efb19c"
+    ],
+    "file": "SplashAnimationPatch.kt.resolved",
+    "sha256": "023e1c0458cc388c6ef2bc165f85ad6b144ab85a2b5d1456df5645b673c79e0d",
+    "reason": "Keep upstream addMethod API; do not restore retired Morphe Rive dependency or forced glow default."
+  }
+}
