@@ -94,6 +94,40 @@ jobs:
           python3 .github/jpatch/release_metadata.py "release/jpatch-$VERSION.mpp" "$VERSION" "$GITHUB_REPOSITORY" "v$VERSION"
           python3 .github/jpatch/validate_dex.py "release/jpatch-$VERSION.mpp" --sdk "$ANDROID_HOME"
           python3 .github/jpatch/release_notes.py "$VERSION" > release/CHANGELOG.md
+      - name: Prepare feature validation artifact
+        if: success() && github.event_name == 'workflow_dispatch' && startsWith(github.ref, 'refs/heads/feature/') && steps.candidate.outputs.ready == 'true'
+        env:
+          VERSION: ${{ steps.candidate.outputs.version }}
+          CANDIDATE: ${{ steps.candidate.outputs.commit }}
+        run: |
+          set -euo pipefail
+          [[ "$VERSION" =~ ^[0-9]+[.][0-9]+[.][0-9]+$ ]]
+          [[ "$CANDIDATE" =~ ^[0-9a-f]{40}$ ]]
+          test "$(git rev-parse HEAD)" = "$CANDIDATE"
+          test -s "release/jpatch-$VERSION.mpp"
+          test -s patches-list.json
+          python3 -c 'import json,sys; assert json.load(open("patches-list.json", encoding="utf-8"))["version"] == sys.argv[1]' "$VERSION"
+          upstream_revision="$(tr -d '\r\n' < .github/jpatch/upstream-revision)"
+          [[ "$upstream_revision" =~ ^[0-9a-f]{40}$ ]]
+          git cat-file -e "$upstream_revision^{commit}"
+          mkdir feature-validation-artifact
+          cp "release/jpatch-$VERSION.mpp" feature-validation-artifact/
+          cp patches-list.json feature-validation-artifact/
+          printf '%s\n' "$CANDIDATE" > feature-validation-artifact/candidate-commit.txt
+          printf '%s\n' "$upstream_revision" > feature-validation-artifact/upstream-revision.txt
+          (cd feature-validation-artifact && sha256sum "jpatch-$VERSION.mpp" > "jpatch-$VERSION.mpp.sha256")
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        if: success() && github.event_name == 'workflow_dispatch' && startsWith(github.ref, 'refs/heads/feature/') && steps.candidate.outputs.ready == 'true'
+        with:
+          name: feature-validation-${{ github.run_id }}
+          path: |
+            feature-validation-artifact/jpatch-${{ steps.candidate.outputs.version }}.mpp
+            feature-validation-artifact/jpatch-${{ steps.candidate.outputs.version }}.mpp.sha256
+            feature-validation-artifact/patches-list.json
+            feature-validation-artifact/candidate-commit.txt
+            feature-validation-artifact/upstream-revision.txt
+          if-no-files-found: error
+          retention-days: 7
       - name: Audit publication candidate
         if: steps.candidate.outputs.ready == 'true' && vars.JPATCH_SYNC == 'true' && vars.JPATCH_PUBLISH == 'true' && vars.JPATCH_PUBLICATION_APPROVED == 'true' && github.ref == 'refs/heads/main'
         run: |

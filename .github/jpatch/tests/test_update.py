@@ -58,6 +58,39 @@ class UpdateTests(unittest.TestCase):
         return subprocess.run([sys.executable, str(SCRIPTS / script), *args],
                               cwd=self.repo, capture_output=True, text=True, env=env)
 
+    def test_manual_feature_validation_artifact_is_separate_and_limited(self):
+        workflow = (SCRIPTS.parents[1] / ".github/workflows/jpatch.yml").read_text(encoding="utf-8")
+        condition = "success() && github.event_name == 'workflow_dispatch' && startsWith(github.ref, 'refs/heads/feature/') && steps.candidate.outputs.ready == 'true'"
+        self.assertEqual(workflow.count(condition), 2)
+        prepare = workflow.split("      - name: Prepare feature validation artifact", 1)[1].split(
+            "      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9", 1
+        )[0]
+        self.assertIn('cp "release/jpatch-$VERSION.mpp" feature-validation-artifact/', prepare)
+        self.assertIn("sha256sum \"jpatch-$VERSION.mpp\"", prepare)
+        self.assertIn("candidate-commit.txt", prepare)
+        self.assertIn("upstream-revision.txt", prepare)
+        self.assertNotIn("GITHUB_TOKEN", prepare)
+        self.assertNotIn("PACKAGE_USER", prepare)
+        self.assertNotIn(".apk", prepare)
+        self.assertIn("name: feature-validation-${{ github.run_id }}", workflow)
+        self.assertIn("retention-days: 7", workflow)
+        upload = workflow.split("name: feature-validation-${{ github.run_id }}", 1)[1].split(
+            "      - name: Audit publication candidate", 1
+        )[0]
+        for artifact_file in [
+            "jpatch-${{ steps.candidate.outputs.version }}.mpp",
+            "jpatch-${{ steps.candidate.outputs.version }}.mpp.sha256",
+            "patches-list.json",
+            "candidate-commit.txt",
+            "upstream-revision.txt",
+        ]:
+            self.assertIn(artifact_file, upload)
+        self.assertNotIn("release/", upload)
+        self.assertNotIn(".apk", upload)
+        self.assertNotIn("candidate.bundle", upload)
+        self.assertIn("name: validated-release-${{ github.run_id }}", workflow)
+        self.assertIn("github.ref == 'refs/heads/main'", workflow)
+
     def update(self):
         self.git("switch", "upstream")
         self.write(".github/workflows/test.yml", "replacement")
