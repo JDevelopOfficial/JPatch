@@ -21,4 +21,5 @@ configure<LibraryExtension> {
 dependencies {
     implementation(libs.morphe.extensions.library)
     compileOnly(libs.annotation)
+    testImplementation(libs.junit)
 }

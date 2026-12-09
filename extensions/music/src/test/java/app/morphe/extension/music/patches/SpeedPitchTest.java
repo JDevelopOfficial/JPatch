@@ -59,6 +59,43 @@ public class SpeedPitchTest {
     }
 
     @Test
+    public void insertsSpeedPitchImmediatelyAfterLyricsButton() {
+        var like = stockButton("Like", "yt_outline_thumb_up_24", ActionBarButtonState.BUTTON_STATE_ACTIVE);
+        var lyrics = stockButton("Lyrics", "_quote_", ActionBarButtonState.BUTTON_STATE_ACTIVE);
+        var share = stockButton("Share", "yt_outline_share_24", ActionBarButtonState.BUTTON_STATE_ACTIVE);
+        var result = SpeedPitchActionBar.insertButton(VideoActionBarModel.newBuilder()
+                .addButtons(like).addButtons(lyrics).addButtons(share).build());
+
+        assertEquals(like, result.getButtons(0));
+        assertEquals(lyrics, result.getButtons(1));
+        assertLocalButton(result.getButtons(2));
+        assertEquals(share, result.getButtons(3));
+    }
+
+    @Test
+    public void findsLyricsByStableIconWhenTitleIsLocalized() {
+        var like = stockButton("Like", "", ActionBarButtonState.BUTTON_STATE_ACTIVE);
+        var lyrics = stockButton("Paroles", "_quote_", ActionBarButtonState.BUTTON_STATE_ACTIVE);
+        var result = SpeedPitchActionBar.insertButton(VideoActionBarModel.newBuilder()
+                .addButtons(like).addButtons(lyrics).build());
+
+        assertEquals(lyrics, result.getButtons(1));
+        assertLocalButton(result.getButtons(2));
+    }
+
+    @Test
+    public void usesEstablishedFallbackWhenLyricsIsAbsent() {
+        var leadingCell = stockButton("Like", "", ActionBarButtonState.BUTTON_STATE_ACTIVE);
+        var share = stockButton("Share", "yt_outline_share_24", ActionBarButtonState.BUTTON_STATE_ACTIVE);
+        var result = SpeedPitchActionBar.insertButton(VideoActionBarModel.newBuilder()
+                .addButtons(leadingCell).addButtons(share).build());
+
+        assertEquals(leadingCell, result.getButtons(0));
+        assertLocalButton(result.getButtons(1));
+        assertEquals(share, result.getButtons(2));
+    }
+
+    @Test
     public void staysPresentWhenTracksHaveDifferentNativeModels() {
         var segmented = VideoActionBarButton.newBuilder().setButtonViewModel(
                 ActionBarButtonViewModelHolder.newBuilder()

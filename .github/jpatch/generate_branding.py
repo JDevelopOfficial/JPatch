@@ -5,7 +5,6 @@ formats share its cubic curves, including the original Lottie animation.
 """
 import hashlib
 import json
-import base64
 from pathlib import Path
 import re
 import subprocess
@@ -171,9 +170,8 @@ def main():
     write(reddit, code)
     for name in ['morphe_startup_animation.json', 'morphe_startup_animation_play.json']:
         write(RES / 'custom-branding/raw' / name, json.dumps(animation(), separators=(',', ':')) + '\n')
-    logo_png = base64.b64encode((ART / 'jpatch-wordmark-transparent.png').read_bytes()).decode('ascii')
-    logo = '<img src="data:image/png;base64,' + logo_png + '" alt="JPatch" />'
-    write(JAVA / 'JPatchArtwork.java', 'package app.morphe.extension.shared.settings.preference.about;\n\n/** Generated from the approved transparent PNG wordmark. */\nfinal class JPatchArtwork {\n    private JPatchArtwork() {}\n    static final String LOGO = "' + logo.replace('"', '\\"') + '";\n}\n')
+    logo = svg(512, 512, compact).strip().replace('"', "'")
+    write(JAVA / 'JPatchArtwork.java', 'package app.morphe.extension.shared.settings.preference.about;\n\n/** Generated from the compact transparent JP mark in docs/branding/geometry.json. */\nfinal class JPatchArtwork {\n    private JPatchArtwork() {}\n    static final String LOGO = "' + logo + '";\n}\n')
     board = [rectangle(1200, 680, '#F5F5F5'), rectangle(600, 680, '#161616', 600, 0)]
     for x in (0, 600):
         board += [rectangle(552, 150, '#000000', x+24, 24)] + lettering(510, x+45, 58)

@@ -19,6 +19,7 @@ import java.lang.ref.WeakReference;
 import java.text.NumberFormat;
 import java.util.function.IntConsumer;
 
+import app.morphe.extension.music.patches.components.MusicActionButtonsFilter;
 import app.morphe.extension.music.settings.Settings;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.innertube.IconOuterClass.Icon;
@@ -108,8 +109,20 @@ public final class SpeedPitchActionBar {
         var button = VideoActionBarButton.newBuilder().setButtonViewModel(
                 ActionBarButtonViewModelHolder.newBuilder().setButtonViewModel(viewModel));
 
-        // Retain the first native cell, which holds the row's leading padding.
-        return bar.toBuilder().addButtons(1, button).build();
+        return bar.toBuilder().addButtons(findInsertionIndex(bar), button).build();
+    }
+
+    /** Keep the custom action in a stable place beside Lyrics when tracks expose that button. */
+    static int findInsertionIndex(VideoActionBarModel bar) {
+        for (int i = 0; i < bar.getButtonsCount(); i++) {
+            var view = bar.getButtons(i).getButtonViewModel().getButtonViewModel();
+            if (view.getIconName().contains(MusicActionButtonsFilter.LYRICS_ICON)
+                    || "Lyrics".equalsIgnoreCase(view.getTitle().trim())) {
+                return i + 1;
+            }
+        }
+        // Keep the established fallback after the native leading cell, which holds row padding.
+        return Math.min(1, bar.getButtonsCount());
     }
 
     /** Tree-node and leaf filters must agree on the identity of the local action. */

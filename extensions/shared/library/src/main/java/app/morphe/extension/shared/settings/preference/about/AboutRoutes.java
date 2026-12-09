@@ -6,6 +6,7 @@ import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 
+import java.io.IOException;
 import java.net.HttpURLConnection;
 import java.net.SocketTimeoutException;
 import java.util.ArrayList;
@@ -21,8 +22,7 @@ class AboutRoutes {
      * Links to use if fetch links api call fails.
      */
     private static final List<MorpheAboutPreference.WebLink> NO_CONNECTION_STATIC_LINKS = List.of(
-            new MorpheAboutPreference.WebLink("GitHub", "https://github.com/JDevelopOfficial/JPatch"),
-            new MorpheAboutPreference.WebLink("JPatch maintainer - JDevelopOfficial", "https://github.com/JDevelopOfficial")
+            new MorpheAboutPreference.WebLink("GitHub", "https://github.com/JDevelopOfficial/JPatch")
     );
 
     private static final String API_URL = "https://api.morphe.software/v2";
@@ -37,12 +37,13 @@ class AboutRoutes {
     @Nullable
     private static volatile String latestPatchesVersion;
     private static volatile long latestPatchesVersionLastCheckedTime;
+    private static volatile boolean patchesVersionChecked;
 
     static boolean hasFetchedPatchersVersion() {
         final long updateCheckFrequency = 5 * 60 * 1000; // 5 minutes.
         final long now = System.currentTimeMillis();
 
-        return latestPatchesVersion != null && (now - latestPatchesVersionLastCheckedTime) < updateCheckFrequency;
+        return patchesVersionChecked && (now - latestPatchesVersionLastCheckedTime) < updateCheckFrequency;
     }
 
     @Nullable
@@ -61,9 +62,16 @@ class AboutRoutes {
 
             // Do not show an exception toast if the server is down
             final int responseCode = connection.getResponseCode();
-            if (responseCode != 200) {
-                Logger.printDebug(() -> "Failed to get patches bundle. Response code: " + responseCode);
+            if (PatchesBundleStatus.isExpectedMissing(responseCode)) {
+                patchesVersionChecked = true;
+                latestPatchesVersionLastCheckedTime = System.currentTimeMillis();
+                Logger.printInfo(() -> "No published JPatch patches bundle is available yet");
+                connection.disconnect();
                 return null;
+            }
+            if (responseCode != 200) {
+                connection.disconnect();
+                throw new IOException("Unexpected HTTP response " + responseCode);
             }
 
             JSONObject json = Requester.parseJSONObjectAndDisconnect(connection);
@@ -73,6 +81,7 @@ class AboutRoutes {
             }
             latestPatchesVersion = version;
             latestPatchesVersionLastCheckedTime = System.currentTimeMillis();
+            patchesVersionChecked = true;
 
             return version;
         } catch (SocketTimeoutException ex) {

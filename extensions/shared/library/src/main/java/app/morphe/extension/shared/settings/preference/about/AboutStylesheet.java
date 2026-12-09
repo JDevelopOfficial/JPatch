@@ -110,18 +110,18 @@ final class AboutStylesheet {
                 gap: 16px;
             }
             .app-logo {
-                width: 144px;
-                height: 40px;
+                width: 64px;
+                height: 64px;
                 flex-shrink: 0;
-                padding: 0;
-                background: transparent;
+                border-radius: 20px;
+                padding: 12px;
+                background: rgba(128, 128, 128, 0.12);
             }
-            .app-logo img {
+            .app-logo svg {
                 display: block;
                 width: 100%;
                 height: 100%;
-                object-fit: contain;
-                /* Retains contrast for the white letters on a light app theme. */
+                /* Keeps the white part of the mark distinct on a light theme. */
                 filter: drop-shadow(0 0 1px #202020);
             }
             .app-name {
@@ -133,6 +133,11 @@ final class AboutStylesheet {
                 font-size: 14px;
                 line-height: 20px;
                 opacity: 0.7;
+            }
+            .app-maintainer {
+                font-size: 11px;
+                line-height: 15px;
+                opacity: 0.55;
             }
             .dialog-title {
                 font-size: 20px;

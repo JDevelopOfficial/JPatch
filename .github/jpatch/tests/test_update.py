@@ -91,6 +91,31 @@ class UpdateTests(unittest.TestCase):
         self.assertIn("name: validated-release-${{ github.run_id }}", workflow)
         self.assertIn("github.ref == 'refs/heads/main'", workflow)
 
+    def test_about_screen_keeps_compact_branding_links_and_plain_maintainer_credit(self):
+        root = SCRIPTS.parents[1]
+        about = (root / "extensions/shared/library/src/main/java/app/morphe/extension/shared/settings/preference/about/MorpheAboutPreference.java").read_text(encoding="utf-8")
+        routes = (root / "extensions/shared/library/src/main/java/app/morphe/extension/shared/settings/preference/about/AboutRoutes.java").read_text(encoding="utf-8")
+        artwork = (root / "extensions/shared/library/src/main/java/app/morphe/extension/shared/settings/preference/about/JPatchArtwork.java").read_text(encoding="utf-8")
+        self.assertIn('class=\\"app-logo\\"', about)
+        self.assertIn("Maintained by JDevelopOfficial", about)
+        self.assertIn("CREDITS_LINK_PLACEHOLDER_URL", about)
+        self.assertIn("SUPPORTERS_LINK_PLACEHOLDER_URL", about)
+        self.assertIn('https://github.com/JDevelopOfficial/JPatch', routes)
+        self.assertNotIn('WebLink("JPatch maintainer', routes)
+        self.assertIn("viewBox='0 0 512 512'", artwork)
+        self.assertNotIn("fill='#000000'", artwork)
+
+    def test_unpublished_bundle_404_is_expected_but_other_http_errors_are_not(self):
+        root = SCRIPTS.parents[1]
+        routes = (root / "extensions/shared/library/src/main/java/app/morphe/extension/shared/settings/preference/about/AboutRoutes.java").read_text(encoding="utf-8")
+        status = (root / "extensions/shared/library/src/main/java/app/morphe/extension/shared/settings/preference/about/PatchesBundleStatus.java").read_text(encoding="utf-8")
+        self.assertIn("PatchesBundleStatus.isExpectedMissing(responseCode)", routes)
+        self.assertIn("responseCode == HttpURLConnection.HTTP_NOT_FOUND", status)
+        self.assertIn("patchesVersionChecked = true", routes)
+        self.assertIn("No published JPatch patches bundle is available yet", routes)
+        self.assertIn('throw new IOException("Unexpected HTTP response " + responseCode)', routes)
+        self.assertIn('Logger.printException(() -> "Failed to get patches version", ex)', routes)
+
     def update(self):
         self.git("switch", "upstream")
         self.write(".github/workflows/test.yml", "replacement")
@@ -267,14 +292,20 @@ class UpdateTests(unittest.TestCase):
 
     def test_import_preserves_permanent_branding(self):
         artwork = b"\x89PNG\x00approved JPatch artwork"
+        about_artwork_path = "extensions/shared/library/src/main/java/app/morphe/extension/shared/settings/preference/about/JPatchArtwork.java"
+        about_artwork = b"static final String LOGO = \"approved compact JP mark\";\n"
         (self.repo / "patches-bundle.png").write_bytes(artwork)
         self.write("docs/branding/manifest.json", json.dumps({
-            "patches-bundle.png": hashlib.sha256(artwork).hexdigest()
+            "patches-bundle.png": hashlib.sha256(artwork).hexdigest(),
+            about_artwork_path: hashlib.sha256(about_artwork).hexdigest()
         }))
+        (self.repo / about_artwork_path).parent.mkdir(parents=True, exist_ok=True)
+        (self.repo / about_artwork_path).write_bytes(about_artwork)
         self.commit("permanent fork artwork")
         target = self.update()
         self.git("switch", "upstream")
         self.write("patches-bundle.png", "replacement upstream artwork")
+        self.write(about_artwork_path, "upstream logo replacement")
         self.commit("upstream artwork changed")
         target = self.git("rev-parse", "HEAD")
         self.git("update-ref", "refs/upstream/tags/v2.5.0", target)
@@ -282,6 +313,7 @@ class UpdateTests(unittest.TestCase):
         result = self.script("upstream.py", "import", target, "v2.5.0")
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertEqual((self.repo / "patches-bundle.png").read_bytes(), artwork)
+        self.assertEqual((self.repo / about_artwork_path).read_bytes().replace(b"\r\n", b"\n"), about_artwork)
         self.assertEqual((self.repo / "extensions/music/patch").read_text().strip(), "new")
 
     def test_branding_audit_rejects_worktree_drift(self):

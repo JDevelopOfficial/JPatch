@@ -138,7 +138,7 @@ public class MorpheAboutPreference extends Preference {
         // Names which part of Morphe this is, as Morphe itself names the manager.
         html.append("<div><div class=\"app-name\">JPatch</div><div class=\"app-component\">")
                 .append(getString("morphe_settings_about_component"))
-                .append("</div></div></div>");
+                .append("</div><div class=\"app-maintainer\">Maintained by JDevelopOfficial</div></div></div>");
 
         String appPatchesVersion = Utils.getPatchesReleaseVersion();
 
